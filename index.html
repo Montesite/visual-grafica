@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual Gráfica</title>
+  <meta name="description" content="Visual Gráfica – Sua marca em destaque, com a qualidade que faz a diferença. Etiquetas, ribbons, comunicação visual, materiais gráficos e produtos personalizados.">
+  <meta property="og:title" content="Visual Gráfica">
+  <meta property="og:description" content="Visual Gráfica – Sua marca em destaque, com a qualidade que faz a diferença. Etiquetas, ribbons, comunicação visual, materiais gráficos e produtos personalizados.">
+  <meta property="og:image" content="./1780430248582_whatsapp_image_2026_06_02_at_16_19_53.jpeg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" type="image/jpeg" href="./1780430248582_whatsapp_image_2026_06_02_at_16_19_53.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #0D1B3E;
+      --cyan: #00B4D8;
+      --magenta: #E91E8C;
+      --orange: #FF6B2B;
+      --yellow: #FFD600;
+      --green: #00E676;
+      --purple: #7C3AED;
+      --white: #FFFFFF;
+      --light: #F4F7FB;
+      --dark: #060D1F;
+      --muted: #5A6A85;
+      --fh: 'Montserrat', sans-serif;
+      --fb: 'Open Sans', sans-serif;
+      --hh: 80px;
+      --tr: 0.3s ease;
+      --r: 12px;
+      --sh: 0 4px 24px rgba(13,27,62,.12);
+      --shl: 0 12px 48px rgba(13,27,62,.2);
+      --grad: linear-gradient(135deg, var(--cyan), var(--magenta), var(--orange));
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--fb); color: var(--primary);
+      background: var(--white); line-height: 1.6; overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--light); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--cyan), var(--magenta));
+      border-radius: 3px;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* TAGS (sem icones) */
+    .tag {
+      display: inline-block;
+      font-family: var(--fh); font-size: .68rem; font-weight: 700;
+      letter-spacing: .15em; text-transform: uppercase;
+      padding: 6px 18px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .tag.light {
+      background: linear-gradient(90deg, rgba(0,180,216,.15), rgba(233,30,140,.1));
+      color: var(--cyan); border: 1px solid rgba(0,180,216,.35);
+    }
+    .tag.dark  {
+      background: linear-gradient(90deg, rgba(0,180,216,.15), rgba(255,107,43,.12));
+      color: var(--cyan); border: 1px solid rgba(0,180,216,.4);
+    }
+
+    /* ANIMAÇÕES DE ENTRADA */
+    @keyframes fadeInUp   { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeInLeft { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeInRight{ from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+    @keyframes floatBadge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes spin       { to { transform: rotate(360deg); } }
+    @keyframes spinReverse{ to { transform: rotate(-360deg); } }
+    @keyframes pulseGlow  { 0%,100% { box-shadow: 0 0 0 0 rgba(0,180,216,.4); } 50% { box-shadow: 0 0 0 12px rgba(0,180,216,0); } }
+    @keyframes gradShift  {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes popIn {
+      0%   { opacity: 0; transform: scale(.7); }
+      70%  { transform: scale(1.06); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes countUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes borderPulse {
+      0%,100% { border-color: rgba(0,180,216,.32); }
+      50%     { border-color: rgba(0,180,216,.8); }
+    }
+    @keyframes iconBounce {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      30%     { transform: translateY(-6px) rotate(-8deg); }
+      60%     { transform: translateY(-3px) rotate(5deg); }
+    }
+    @keyframes rgbFlow {
+      0%   { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+    @keyframes glowPulse {
+      0%,100% { text-shadow: 0 0 8px rgba(0,180,216,.6); }
+      50%     { text-shadow: 0 0 24px rgba(0,180,216,1), 0 0 48px rgba(233,30,140,.5); }
+    }
+    @keyframes stripe {
+      0%   { background-position: 0 0; }
+      100% { background-position: 40px 40px; }
+    }
+
+    .reveal        { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal-left   { opacity: 0; transform: translateX(-40px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal-right  { opacity: 0; transform: translateX(40px);  transition: opacity .7s ease, transform .7s ease; }
+    .reveal-scale  { opacity: 0; transform: scale(.88);        transition: opacity .65s ease, transform .65s ease; }
+    .reveal.vis, .reveal-left.vis, .reveal-right.vis, .reveal-scale.vis { opacity: 1; transform: none; }
+
+    /* ── HEADER ── */
+    #header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: var(--hh); transition: background var(--tr), box-shadow var(--tr), backdrop-filter var(--tr);
+    }
+    #header.sc {
+      background: rgba(13,27,62,.97);
+      box-shadow: 0 2px 24px rgba(0,0,0,.4);
+      backdrop-filter: blur(10px);
+    }
+
+    .hi { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+
+    .logo { display: flex; align-items: center; text-decoration: none; }
+    .logo img { height: 52px; width: auto; border-radius: 8px; object-fit: contain; transition: transform var(--tr); }
+    .logo:hover img { transform: scale(1.04); }
+
+    nav { display: flex; align-items: center; gap: 6px; }
+    nav a {
+      font-family: var(--fh); font-size: .75rem; font-weight: 600;
+      color: rgba(255,255,255,.85); text-decoration: none;
+      letter-spacing: .05em; text-transform: uppercase; position: relative;
+      padding: 8px 12px; border-radius: 8px;
+      transition: color var(--tr), background var(--tr);
+    }
+    nav a:hover { color: var(--white); background: rgba(255,255,255,.08); }
+
+    .nav-inicio {
+      border: 1.5px solid rgba(255,255,255,.28) !important;
+      color: rgba(255,255,255,.9) !important;
+      transition: border-color var(--tr), background var(--tr), color var(--tr) !important;
+    }
+    .nav-inicio:hover { border-color: var(--cyan) !important; background: rgba(0,180,216,.12) !important; color: var(--cyan) !important; }
+
+    .ncta {
+      background: var(--orange) !important; color: var(--white) !important;
+      padding: 9px 20px; border-radius: 999px; font-weight: 700 !important;
+      box-shadow: 0 3px 14px rgba(255,107,43,.35);
+      transition: background var(--tr), transform var(--tr), box-shadow var(--tr) !important;
+    }
+    .ncta:hover { background: #d9541e !important; transform: translateY(-1px); box-shadow: 0 5px 20px rgba(255,107,43,.5) !important; }
+
+    .burger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 8px; border: none; background: none;
+    }
+    .burger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 1px; transition: all var(--tr); }
+    .burger.on span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .burger.on span:nth-child(2) { opacity: 0; }
+    .burger.on span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+    @media(max-width:960px) {
+      .burger { display: flex; }
+      nav {
+        position: fixed; top: var(--hh); left: 0; right: 0;
+        background: rgba(13,27,62,.98); backdrop-filter: blur(12px);
+        flex-direction: column; gap: 0; align-items: stretch;
+        max-height: 0; overflow: hidden; transition: max-height .45s ease;
+      }
+      nav.open { max-height: 640px; }
+      nav a { padding: 16px 24px; border-radius: 0; border-bottom: 1px solid rgba(255,255,255,.06) !important; }
+      .nav-inicio { margin: 0; border: none !important; border-bottom: 1px solid rgba(255,255,255,.06) !important; }
+      .ncta { margin: 16px 24px; width: calc(100% - 48px); text-align: center; border-radius: 999px; }
+    }
+
+    /* ── HERO ── */
+    #inicio {
+      position: relative; min-height: 100vh;
+      padding-top: var(--hh); overflow: hidden; display: flex; align-items: center;
+      background:
+        linear-gradient(135deg, rgba(6,13,31,.92) 0%, rgba(13,27,62,.85) 50%, rgba(0,60,90,.8) 100%),
+        url('https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=1920&q=80')
+        center/cover no-repeat;
+    }
+
+    .hbg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .hdots {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(0,180,216,.13) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+    }
+    .hdiag {
+      position: absolute; top: -15%; right: -4%; width: 52%; height: 130%;
+      background: linear-gradient(135deg, rgba(0,180,216,.07), transparent);
+      transform: skewX(-8deg); border-left: 1px solid rgba(0,180,216,.15);
+    }
+    .hglow {
+      position: absolute; top: 15%; right: 10%; width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,180,216,.18) 0%, transparent 65%);
+      border-radius: 50%; animation: pulseGlow 4s ease-in-out infinite;
+    }
+    .hbar {
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta), var(--orange), var(--cyan));
+      background-size: 200% 100%; animation: gradShift 4s linear infinite;
+    }
+
+    .hero-in {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 100px 0; width: 100%;
+    }
+
+    .hc { display: flex; flex-direction: column; gap: 24px; align-items: center; max-width: 760px; }
+
+    /* Hero conteúdo anima ao carregar */
+    .hbadge {
+      display: inline-block;
+      background: linear-gradient(90deg, rgba(0,180,216,.18), rgba(233,30,140,.14));
+      border: 1px solid rgba(0,180,216,.5);
+      border-radius: 999px; padding: 7px 20px; color: var(--cyan);
+      font-family: var(--fh); font-size: .68rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; width: fit-content;
+      animation: fadeInUp .8s ease both;
+      box-shadow: 0 0 20px rgba(0,180,216,.3), inset 0 0 10px rgba(0,180,216,.05);
+    }
+
+    h1 {
+      font-family: var(--fh);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900; color: var(--white);
+      line-height: .95; letter-spacing: -.03em;
+      animation: fadeInUp .8s .15s ease both;
+    }
+    h1 .cy {
+      background: linear-gradient(90deg, var(--cyan), var(--magenta), var(--orange));
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradShift 3s linear infinite;
+      display: block;
+    }
+
+    .htag {
+      font-size: clamp(.95rem, 2vw, 1.15rem);
+      color: rgba(255,255,255,.75); max-width: 560px; line-height: 1.8;
+      text-align: center;
+      animation: fadeInUp .8s .3s ease both;
+    }
+
+    .hbtns { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px; animation: fadeInUp .8s .45s ease both; }
+
+    .btn-p {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--orange); color: var(--white);
+      font-family: var(--fh); font-weight: 700; font-size: .88rem;
+      padding: 14px 28px; border-radius: 999px; text-decoration: none;
+      transition: background var(--tr), transform var(--tr), box-shadow var(--tr);
+      box-shadow: 0 4px 20px rgba(255,107,43,.4);
+    }
+    .btn-p:hover { background: #d9541e; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,107,43,.5); }
+
+    .btn-o {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,.08); color: var(--white);
+      font-family: var(--fh); font-weight: 600; font-size: .88rem;
+      padding: 14px 28px; border-radius: 999px; text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,.35);
+      transition: background var(--tr), border-color var(--tr), transform var(--tr);
+    }
+    .btn-o:hover { background: rgba(0,180,216,.18); border-color: var(--cyan); transform: translateY(-2px); }
+
+    .hstats {
+      display: flex; gap: 32px; padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.12); margin-top: 4px;
+      justify-content: center;
+      animation: fadeInUp .8s .6s ease both;
+    }
+    .stat-n {
+      font-family: var(--fh); font-size: 2rem; font-weight: 900; line-height: 1;
+      background: linear-gradient(135deg, var(--cyan), var(--magenta));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-l { font-size: .65rem; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .08em; }
+
+    .hv { display: flex; justify-content: center; align-items: center; position: relative; animation: fadeInRight .9s .2s ease both; }
+
+    .hring {
+      position: absolute; width: 420px; height: 420px; border-radius: 50%;
+      border: 1px solid rgba(0,180,216,.2); animation: spin 36s linear infinite;
+    }
+    .hring::before {
+      content: ''; position: absolute; inset: 8%; border-radius: 50%;
+      border: 1px dashed rgba(0,180,216,.12);
+    }
+    .hring2 {
+      position: absolute; width: 340px; height: 340px; border-radius: 50%;
+      border: 1px dashed rgba(233,30,140,.18); animation: spinReverse 24s linear infinite;
+    }
+
+    .hlogo {
+      width: 270px; height: 270px; object-fit: contain; border-radius: 50%;
+      border: 4px solid rgba(0,180,216,.45); position: relative; z-index: 2;
+      box-shadow: 0 0 80px rgba(0,180,216,.2), 0 24px 64px rgba(0,0,0,.5);
+      animation: pulseGlow 4s 2s ease-in-out infinite;
+      background: rgba(255,255,255,.08);
+    }
+
+    .hfloat {
+      position: absolute; bottom: 10px; right: -20px; z-index: 3;
+      background: var(--magenta); color: var(--white);
+      padding: 12px 18px; border-radius: var(--r);
+      font-family: var(--fh); font-weight: 700; font-size: .75rem;
+      text-align: center; line-height: 1.3;
+      box-shadow: 0 8px 28px rgba(233,30,140,.45);
+      animation: floatBadge 4s ease-in-out infinite;
+    }
+    .hfloat .big { font-size: 1.6rem; display: block; font-weight: 900; }
+
+    @media(max-width:768px) {
+      .hero-in { padding: 72px 0; }
+      h1 { font-size: clamp(2.4rem, 10vw, 3.5rem); }
+    }
+    @media(max-width:480px) {
+      .hero-in { padding: 56px 0; }
+      .hstats  { gap: 20px; }
+      .stat-n  { font-size: 1.6rem; }
+      .hbtns   { flex-direction: column; align-items: center; gap: 10px; }
+      .btn-p, .btn-o, .btn-v { width: 100%; justify-content: center; }
+    }
+
+    /* ── DIVIDER ── */
+    .div {
+      height: 5px;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta), var(--orange), var(--yellow), var(--cyan));
+      background-size: 300% 100%;
+      animation: gradShift 5s linear infinite;
+    }
+
+    /* ── SECTIONS BASE ── */
+    section { padding: 100px 0; }
+    @media(max-width:768px) { section { padding: 72px 0; } }
+    @media(max-width:480px) { section { padding: 56px 0; } }
+
+    .sh { text-align: center; margin-bottom: 64px; }
+    @media(max-width:768px) { .sh { margin-bottom: 44px; } }
+
+    .st {
+      font-family: var(--fh); font-size: clamp(1.7rem,4vw,2.8rem);
+      font-weight: 800; line-height: 1.12; letter-spacing: -.025em;
+    }
+    .st-grad {
+      background: linear-gradient(90deg, var(--cyan), var(--magenta), var(--orange));
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradShift 4s linear infinite;
+    }
+    .sd { max-width: 520px; margin: 14px auto 0; color: var(--muted); font-size: .97rem; line-height: 1.8; }
+
+    /* ── SOBRE ── */
+    #sobre {
+      position: relative;
+      background: var(--white);
+      overflow: hidden;
+    }
+    #sobre::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 40% at 10% 20%, rgba(0,180,216,.07) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 90% 80%, rgba(233,30,140,.06) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 30% at 50% 50%, rgba(255,107,43,.04) 0%, transparent 60%);
+    }
+
+    .sgrid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center; margin-bottom: 80px;
+    }
+
+    .stxt h3 { font-family: var(--fh); font-size: .8rem; font-weight: 700; color: var(--cyan); text-transform: uppercase; letter-spacing: .12em; margin-bottom: 12px; }
+    .stxt h2 { font-family: var(--fh); font-size: clamp(1.5rem,3vw,2.1rem); font-weight: 800; color: var(--primary); line-height: 1.2; letter-spacing: -.02em; margin-bottom: 20px; }
+    .stxt p  { color: var(--muted); line-height: 1.85; margin-bottom: 14px; font-size: .95rem; }
+
+    .simg-w { position: relative; }
+    .simg-m { display: block; width: 100%; height: auto; border-radius: var(--r); box-shadow: var(--shl); }
+    .simg-a {
+      position: absolute; bottom: -18px; left: -18px; width: 140px; height: 140px;
+      background: linear-gradient(135deg, var(--cyan), var(--primary));
+      border-radius: var(--r); display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-family: var(--fh); font-size: .6rem; font-weight: 700;
+      text-align: center; letter-spacing: .04em; line-height: 1.4; padding: 16px;
+      box-shadow: var(--shl);
+    }
+    .simg-a .big-n { display: block; font-size: 2.2rem; line-height: 1; margin-bottom: 6px; font-weight: 900; }
+
+    .mvv { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+
+    .mcard {
+      background: var(--white); border-radius: var(--r); padding: 30px 26px;
+      border: 1px solid rgba(13,27,62,.07); position: relative; overflow: hidden;
+      transition: transform var(--tr), box-shadow var(--tr);
+    }
+    .mcard::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: var(--mcard-grad, linear-gradient(90deg, var(--cyan), var(--magenta)));
+      transform: scaleX(0); transform-origin: left; transition: transform var(--tr);
+    }
+    .mcard:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(13,27,62,.18); }
+    .mcard:hover::before { transform: scaleX(1); }
+
+    .mcard:nth-child(1) { --mcard-grad: linear-gradient(90deg, var(--cyan), var(--primary)); }
+    .mcard:nth-child(2) { --mcard-grad: linear-gradient(90deg, var(--magenta), var(--purple)); }
+    .mcard:nth-child(3) { --mcard-grad: linear-gradient(90deg, var(--orange), var(--yellow)); }
+
+    .mico {
+      width: 52px; height: 52px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 18px;
+      transition: transform var(--tr), box-shadow var(--tr);
+    }
+    .mcard:nth-child(1) .mico { background: linear-gradient(135deg, rgba(0,180,216,.18), rgba(0,180,216,.06)); color: var(--cyan); }
+    .mcard:nth-child(2) .mico { background: linear-gradient(135deg, rgba(233,30,140,.18), rgba(124,58,237,.1)); color: var(--magenta); }
+    .mcard:nth-child(3) .mico { background: linear-gradient(135deg, rgba(255,107,43,.18), rgba(255,214,0,.12)); color: var(--orange); }
+    .mcard:hover .mico { transform: scale(1.12) rotate(-4deg); box-shadow: 0 6px 20px rgba(0,0,0,.1); }
+    .mcard h3 { font-family: var(--fh); font-size: .88rem; font-weight: 700; color: var(--primary); margin-bottom: 10px; text-transform: uppercase; letter-spacing: .07em; }
+    .mcard p  { font-size: .88rem; color: var(--muted); line-height: 1.7; }
+
+    .vtags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .vtag {
+      padding: 4px 13px; border-radius: 999px; font-size: .78rem; font-weight: 600;
+      transition: transform var(--tr), box-shadow var(--tr);
+    }
+    .vtag:nth-child(1)  { background: rgba(0,180,216,.12); color: var(--cyan); border: 1px solid rgba(0,180,216,.25); }
+    .vtag:nth-child(2)  { background: rgba(233,30,140,.1); color: var(--magenta); border: 1px solid rgba(233,30,140,.25); }
+    .vtag:nth-child(3)  { background: rgba(255,107,43,.1); color: var(--orange); border: 1px solid rgba(255,107,43,.25); }
+    .vtag:nth-child(4)  { background: rgba(124,58,237,.1); color: var(--purple); border: 1px solid rgba(124,58,237,.25); }
+    .vtag:nth-child(5)  { background: rgba(0,230,118,.1); color: #00C060; border: 1px solid rgba(0,230,118,.25); }
+    .vtag:nth-child(6)  { background: rgba(0,180,216,.12); color: var(--cyan); border: 1px solid rgba(0,180,216,.25); }
+    .vtag:nth-child(7)  { background: rgba(255,214,0,.15); color: #B8960A; border: 1px solid rgba(255,214,0,.35); }
+    .vtag:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+
+    @media(max-width:960px) { .sgrid { grid-template-columns: 1fr; gap: 36px; } .simg-a { display: none; } }
+    @media(max-width:768px) { .mvv { grid-template-columns: 1fr; } .sgrid { margin-bottom: 56px; } }
+
+    /* ── SERVIÇOS ── */
+    #servicos {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #060D1F 0%, #0D1B3E 50%, #0a1f3a 100%);
+    }
+    #servicos::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(circle, rgba(0,180,216,.1) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+    }
+    #servicos::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 50% 60% at 0% 50%, rgba(233,30,140,.08) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 50% at 100% 50%, rgba(0,180,216,.1) 0%, transparent 60%);
+    }
+    #servicos .st { color: var(--white); }
+    #servicos .sd { color: rgba(255,255,255,.6); }
+
+    #servicos .sh, #servicos .svgrid { position: relative; z-index: 2; }
+    .svgrid { display: grid; grid-template-columns: repeat(2,1fr); gap: 22px; }
+
+    .svcard {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--r); padding: 34px 30px;
+      display: flex; gap: 22px; align-items: flex-start;
+      transition: background var(--tr), border-color var(--tr), transform var(--tr), box-shadow var(--tr);
+    }
+    .svcard:nth-child(1) { --sv-color: var(--cyan); --sv-rgb: 0,180,216; }
+    .svcard:nth-child(2) { --sv-color: var(--magenta); --sv-rgb: 233,30,140; }
+    .svcard:nth-child(3) { --sv-color: var(--orange); --sv-rgb: 255,107,43; }
+    .svcard:nth-child(4) { --sv-color: #A78BFA; --sv-rgb: 167,139,250; }
+    .svcard:nth-child(5) { --sv-color: #00E676; --sv-rgb: 0,230,118; }
+    .svcard:nth-child(6) { --sv-color: #FFD600; --sv-rgb: 255,214,0; }
+
+    .svcard:hover {
+      background: rgba(var(--sv-rgb, 0,180,216),.12);
+      border-color: rgba(var(--sv-rgb, 0,180,216),.5);
+      transform: translateY(-6px); box-shadow: 0 20px 48px rgba(0,0,0,.35);
+    }
+
+    .svico {
+      width: 58px; height: 58px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+      background: rgba(var(--sv-rgb, 0,180,216),.15);
+      color: var(--sv-color, var(--cyan));
+      border: 1px solid rgba(var(--sv-rgb, 0,180,216),.3);
+      transition: transform var(--tr), box-shadow var(--tr);
+    }
+    .svcard:hover .svico {
+      transform: scale(1.12) rotate(-6deg);
+      box-shadow: 0 0 20px rgba(var(--sv-rgb, 0,180,216),.5);
+      animation: iconBounce .6s ease;
+    }
+    .svcard h3 { font-family: var(--fh); font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+    .svcard p  { font-size: .88rem; color: rgba(255,255,255,.6); line-height: 1.75; }
+
+    @media(max-width:768px) { .svgrid { grid-template-columns: 1fr; } }
+    @media(max-width:480px) { .svcard { flex-direction: column; gap: 14px; } }
+
+    .svgrid-3 { grid-template-columns: repeat(3,1fr); }
+    @media(max-width:960px) { .svgrid-3 { grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:600px) { .svgrid-3 { grid-template-columns: 1fr; } }
+
+    /* ── PRODUTOS ── */
+    #produtos {
+      position: relative;
+      background: var(--light);
+      overflow: hidden;
+    }
+    #produtos::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 50% 40% at 100% 0%, rgba(0,180,216,.08) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 50% at 0% 100%, rgba(255,107,43,.07) 0%, transparent 60%),
+        radial-gradient(ellipse 30% 30% at 50% 50%, rgba(233,30,140,.05) 0%, transparent 60%);
+    }
+
+    .pgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+
+    .pcard {
+      background: var(--white); border-radius: var(--r); padding: 28px 22px;
+      text-align: center; border: 1px solid rgba(13,27,62,.07); position: relative; overflow: hidden;
+      transition: transform var(--tr), box-shadow var(--tr), border-color var(--tr);
+    }
+    .pcard:nth-child(1) { --pc-g: linear-gradient(135deg, var(--cyan), #0080A8); --pc-rgb: 0,180,216; }
+    .pcard:nth-child(2) { --pc-g: linear-gradient(135deg, var(--magenta), var(--purple)); --pc-rgb: 233,30,140; }
+    .pcard:nth-child(3) { --pc-g: linear-gradient(135deg, var(--orange), #FF3D00); --pc-rgb: 255,107,43; }
+    .pcard:nth-child(4) { --pc-g: linear-gradient(135deg, var(--yellow), var(--orange)); --pc-rgb: 255,214,0; }
+    .pcard:nth-child(5) { --pc-g: linear-gradient(135deg, var(--purple), var(--magenta)); --pc-rgb: 124,58,237; }
+    .pcard:nth-child(6) { --pc-g: linear-gradient(135deg, var(--green), var(--cyan)); --pc-rgb: 0,230,118; }
+    .pcard:nth-child(7) { --pc-g: linear-gradient(135deg, #FF6584, var(--magenta)); --pc-rgb: 255,101,132; }
+    .pcard:nth-child(8) { --pc-g: linear-gradient(135deg, var(--cyan), var(--purple)); --pc-rgb: 0,180,216; }
+    .pcard:nth-child(9)  { --pc-g: linear-gradient(135deg, var(--orange), var(--yellow)); --pc-rgb: 255,107,43; }
+    .pcard:nth-child(10) { --pc-g: linear-gradient(135deg, #1565C0, var(--cyan)); --pc-rgb: 21,101,192; }
+    .pcard:nth-child(11) { --pc-g: linear-gradient(135deg, var(--magenta), #FF4081); --pc-rgb: 233,30,140; }
+    .pcard:nth-child(12) { --pc-g: linear-gradient(135deg, #2E7D32, var(--cyan)); --pc-rgb: 46,125,50; }
+
+    .pcard::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+      background: var(--pc-g, linear-gradient(90deg, var(--cyan), var(--magenta)));
+      transform: scaleX(0); transition: transform var(--tr);
+    }
+    .pcard:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 16px 48px rgba(var(--pc-rgb, 0,180,216),.2);
+      border-color: rgba(var(--pc-rgb, 0,180,216),.3);
+    }
+    .pcard:hover::after { transform: scaleX(1); }
+
+    .pico {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, rgba(var(--pc-rgb, 0,180,216),.12), rgba(var(--pc-rgb, 0,180,216),.05));
+      border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.55rem;
+      color: rgba(var(--pc-rgb, 0,180,216),1);
+      margin: 0 auto 18px;
+      transition: transform var(--tr), box-shadow var(--tr);
+    }
+    .pcard:hover .pico {
+      background: var(--pc-g, linear-gradient(135deg, var(--cyan), var(--primary)));
+      color: var(--white);
+      transform: scale(1.12) rotate(-5deg);
+      box-shadow: 0 8px 24px rgba(var(--pc-rgb, 0,180,216),.35);
+    }
+    .pcard h3 { font-family: var(--fh); font-size: .88rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    .pcard p  { font-size: .8rem; color: var(--muted); line-height: 1.65; }
+    .pcard-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    .pcard-list li { font-size: .8rem; color: var(--muted); line-height: 1.5; padding-left: 16px; position: relative; }
+    .pcard-list li::before { content: '›'; position: absolute; left: 0; color: var(--cyan); font-weight: 700; }
+
+    .pimg {
+      width: calc(100% + 44px); margin: -28px -22px 18px;
+      height: 210px; object-fit: cover; display: block;
+      transition: transform .45s ease;
+    }
+    .pcard:hover .pimg { transform: scale(1.06); }
+
+    .pimg-duo {
+      width: calc(100% + 44px); margin: -28px -22px 18px;
+      height: 210px; display: flex; overflow: hidden;
+    }
+    .pimg-duo img {
+      flex: 1; object-fit: cover; height: 100%;
+      transition: transform .45s ease;
+    }
+    .pimg-duo img:not(:last-child) { border-right: 2px solid var(--white); }
+    .pcard:hover .pimg-duo img { transform: scale(1.06); }
+
+    @media(max-width:960px) { .pgrid { grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:480px) {
+      .pgrid { grid-template-columns: 1fr; }
+      .pcard { padding: 22px 18px; }
+      .pimg { width: calc(100% + 36px); margin: -22px -18px 16px; height: 180px; }
+      .pimg-duo { width: calc(100% + 36px); margin: -22px -18px 16px; height: 180px; }
+    }
+
+    /* ── PLANOS ── */
+    #planos {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #060D1F 0%, #0D1B3E 60%, #1a0a2e 100%);
+    }
+    #planos::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(circle, rgba(0,180,216,.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    #planos::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 60% at 50% 0%, rgba(124,58,237,.15) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 20% 100%, rgba(233,30,140,.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 80% 100%, rgba(0,180,216,.1) 0%, transparent 60%);
+    }
+    #planos .st { color: var(--white); }
+    #planos .sd { color: rgba(255,255,255,.6); }
+
+    .plwrap { display: flex; justify-content: center; position: relative; z-index: 1; }
+
+    .plcard {
+      background: rgba(255,255,255,.06); border: 1px solid rgba(0,180,216,.32);
+      border-radius: 20px; padding: 52px 60px; max-width: 700px; width: 100%;
+      text-align: center; backdrop-filter: blur(8px); position: relative; overflow: hidden;
+      transition: transform var(--tr), box-shadow var(--tr), border-color var(--tr);
+      animation: borderPulse 3s ease-in-out infinite;
+    }
+    .plcard:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(0,0,0,.4), 0 0 40px rgba(0,180,216,.15);
+      border-color: rgba(0,180,216,.7);
+    }
+    .plcard::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta), var(--orange), var(--yellow), var(--cyan));
+      background-size: 200% 100%;
+      animation: gradShift 3s linear infinite;
+    }
+
+    .plbadge {
+      display: inline-block;
+      background: rgba(0,180,216,.13); border: 1px solid rgba(0,180,216,.38);
+      border-radius: 999px; padding: 7px 20px; color: var(--cyan);
+      font-family: var(--fh); font-size: .68rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; margin-bottom: 22px;
+    }
+    .plcard h3 { font-family: var(--fh); font-size: 1.9rem; font-weight: 800; color: var(--white); margin-bottom: 14px; }
+    .plcard p  { color: rgba(255,255,255,.62); font-size: .93rem; line-height: 1.85; margin-bottom: 36px; max-width: 480px; margin-left: auto; margin-right: auto; }
+
+    .plfeat { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 40px; }
+    .pff {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(0,180,216,.1); border: 1px solid rgba(0,180,216,.25);
+      border-radius: 8px; padding: 9px 16px; color: rgba(255,255,255,.85);
+      font-size: .83rem; font-weight: 500;
+      transition: background var(--tr), transform var(--tr), border-color var(--tr);
+    }
+    .pff:hover { background: rgba(0,180,216,.22); border-color: rgba(0,180,216,.5); transform: scale(1.03); }
+    .pff i { color: var(--cyan); font-size: .75rem; }
+
+    @media(max-width:768px) { .plcard { padding: 36px 28px; } }
+    @media(max-width:480px) {
+      .plcard { padding: 28px 18px; }
+      .plcard h3 { font-size: 1.5rem; }
+      .plfeat { gap: 8px; }
+      .pff { font-size: .78rem; padding: 8px 12px; }
+    }
+
+    /* ── CONTATO ── */
+    #contato {
+      position: relative;
+      background: var(--white);
+      overflow: hidden;
+    }
+    #contato::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 50% at 100% 50%, rgba(0,180,216,.07) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 50% at 0% 80%, rgba(233,30,140,.05) 0%, transparent 60%);
+    }
+
+    .cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+
+    .ci { max-width: 700px; margin: 0 auto; }
+    .ci h3 { font-family: var(--fh); font-size: .78rem; font-weight: 700; color: var(--cyan); text-transform: uppercase; letter-spacing: .12em; margin-bottom: 12px; }
+    .ci h2 { font-family: var(--fh); font-size: clamp(1.4rem,3vw,2rem); font-weight: 800; color: var(--primary); line-height: 1.2; margin-bottom: 18px; }
+    .ci p  { color: var(--muted); line-height: 1.85; margin-bottom: 28px; font-size: .95rem; }
+
+    .citems { display: flex; flex-direction: column; gap: 18px; }
+
+    .citem { display: flex; align-items: flex-start; gap: 14px; }
+    .btn-cta-contact {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: var(--white); font-family: var(--fh); font-weight: 700; font-size: 1rem;
+      padding: 16px 32px; border-radius: 999px; text-decoration: none; margin-top: 28px;
+      box-shadow: 0 6px 28px rgba(37,211,102,.4);
+      transition: transform var(--tr), box-shadow var(--tr);
+    }
+    .btn-cta-contact:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 36px rgba(37,211,102,.55); }
+    .btn-cta-contact i { font-size: 1.2rem; }
+
+    .citem:nth-child(1) .cico { background: linear-gradient(135deg, rgba(0,230,118,.15), rgba(0,180,216,.1)); color: #00C060; }
+    .citem:nth-child(2) .cico { background: linear-gradient(135deg, rgba(0,180,216,.15), rgba(0,100,200,.1)); color: var(--cyan); }
+    .citem:nth-child(3) .cico { background: linear-gradient(135deg, rgba(233,30,140,.15), rgba(124,58,237,.1)); color: var(--magenta); }
+    .citem:nth-child(4) .cico { background: linear-gradient(135deg, rgba(255,107,43,.15), rgba(255,214,0,.1)); color: var(--orange); }
+
+    .cico  {
+      width: 46px; height: 46px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0; transition: transform var(--tr), box-shadow var(--tr);
+    }
+    .citem:hover .cico { transform: scale(1.1) rotate(-5deg); box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+    .ctxt strong { display: block; font-family: var(--fh); font-size: .73rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 3px; }
+    .ctxt a, .ctxt span { font-size: .9rem; color: var(--muted); text-decoration: none; line-height: 1.5; transition: color var(--tr); }
+    .ctxt a:hover { color: var(--cyan); }
+
+    .slinks { display: flex; gap: 10px; margin-top: 28px; }
+    .slink {
+      width: 46px; height: 46px; background: var(--primary); color: var(--white);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; text-decoration: none;
+      transition: transform var(--tr), box-shadow var(--tr);
+    }
+    .slink:nth-child(1):hover { background: linear-gradient(135deg, #E1306C, #833AB4); transform: translateY(-4px) rotate(-5deg); box-shadow: 0 8px 20px rgba(225,48,108,.4); }
+    .slink:nth-child(2):hover { background: #25D366; transform: translateY(-4px) rotate(5deg); box-shadow: 0 8px 20px rgba(37,211,102,.4); }
+
+    .cform { background: var(--light); border-radius: 20px; padding: 38px; border: 1px solid rgba(13,27,62,.07); }
+
+    .fg { margin-bottom: 18px; }
+    .fg label { display: block; font-family: var(--fh); font-size: .72rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 7px; }
+    .fg input, .fg select, .fg textarea {
+      width: 100%; background: var(--white);
+      border: 1.5px solid rgba(13,27,62,.12); border-radius: var(--r);
+      padding: 12px 15px; font-family: var(--fb); font-size: .9rem; color: var(--primary);
+      outline: none; transition: border-color var(--tr), box-shadow var(--tr);
+    }
+    .fg input:focus, .fg select:focus, .fg textarea:focus {
+      border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0,180,216,.12);
+    }
+    .fg textarea { min-height: 114px; resize: vertical; }
+
+    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .bsub {
+      width: 100%; background: var(--primary); color: var(--white);
+      font-family: var(--fh); font-weight: 700; font-size: .9rem;
+      padding: 14px; border-radius: var(--r); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: background var(--tr), transform var(--tr), box-shadow var(--tr); margin-top: 6px;
+    }
+    .bsub:hover { background: var(--cyan); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,180,216,.35); }
+
+    @media(max-width:960px) { .cgrid { grid-template-columns: 1fr; gap: 40px; } }
+    @media(max-width:600px) { .frow { grid-template-columns: 1fr; } .cform { padding: 24px 18px; } }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); padding: 64px 0 0;
+      position: relative; overflow: hidden;
+    }
+    footer::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta), var(--orange), var(--yellow), var(--cyan));
+      background-size: 300% 100%;
+      animation: gradShift 5s linear infinite;
+    }
+
+    .fgrid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.07); }
+
+    .fbrand img { height: 48px; margin-bottom: 16px; border-radius: 8px; }
+    .fbrand p   { color: rgba(255,255,255,.48); font-size: .86rem; line-height: 1.8; max-width: 270px; margin-bottom: 20px; }
+
+    .ftitle { font-family: var(--fh); font-size: .68rem; font-weight: 700; color: var(--cyan); text-transform: uppercase; letter-spacing: .14em; margin-bottom: 18px; }
+
+    .flinks { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .flinks a { color: rgba(255,255,255,.48); text-decoration: none; font-size: .86rem; transition: color var(--tr), padding-left var(--tr); }
+    .flinks a:hover { color: var(--cyan); padding-left: 4px; }
+
+    .fcon { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .fcon li { display: flex; align-items: flex-start; gap: 10px; color: rgba(255,255,255,.48); font-size: .84rem; line-height: 1.55; }
+    .fcon li i { color: var(--cyan); margin-top: 2px; flex-shrink: 0; }
+    .fcon a { color: rgba(255,255,255,.48); text-decoration: none; transition: color var(--tr); }
+    .fcon a:hover { color: var(--cyan); }
+
+    .fbot {
+      padding: 20px 0; display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .fbot p { color: rgba(255,255,255,.28); font-size: .78rem; }
+
+    @media(max-width:768px) { .fgrid { grid-template-columns: 1fr 1fr; } .fbrand { grid-column: 1 / -1; } }
+    @media(max-width:480px) {
+      .fgrid { grid-template-columns: 1fr; }
+      .fbot  { flex-direction: column; text-align: center; }
+      .btn-cta-contact { width: 100%; justify-content: center; font-size: .9rem; padding: 14px 20px; }
+    }
+
+    /* ── BOTÃO INÍCIO FOOTER ── */
+    .footer-inicio {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,180,216,.12); border: 1px solid rgba(0,180,216,.35);
+      color: var(--cyan) !important; border-radius: 999px;
+      padding: 9px 20px; font-family: var(--fh); font-size: .75rem;
+      font-weight: 700; text-decoration: none; letter-spacing: .07em;
+      text-transform: uppercase; margin-bottom: 20px;
+      transition: background var(--tr), border-color var(--tr), transform var(--tr) !important;
+    }
+    .footer-inicio:hover { background: rgba(0,180,216,.22) !important; border-color: var(--cyan) !important; transform: translateY(-2px) !important; }
+
+    /* ── COMUNICAÇÃO VISUAL ── */
+    #comunicacao {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #060D1F 0%, #0D1B3E 50%, #0a1f3a 100%);
+    }
+    #comunicacao::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(circle, rgba(0,180,216,.1) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+    }
+    #comunicacao::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 50% 60% at 0% 50%, rgba(233,30,140,.08) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 50% at 100% 50%, rgba(0,180,216,.1) 0%, transparent 60%);
+    }
+    #comunicacao .st { color: var(--white); }
+    #comunicacao .sd { color: rgba(255,255,255,.6); }
+    #comunicacao .sh, #comunicacao .svgrid, #comunicacao .cv-install { position: relative; z-index: 2; }
+
+    /* ── PERSONALIZADOS / BRINDES / MATERIAIS ── */
+    #personalizados { position: relative; background: var(--light); overflow: hidden; }
+    #materiais      { position: relative; background: var(--white); overflow: hidden; }
+    #brindes        { position: relative; background: var(--light); overflow: hidden; }
+    #personalizados::before, #materiais::before, #brindes::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 50% 40% at 100% 0%, rgba(0,180,216,.08) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 50% at 0% 100%, rgba(255,107,43,.07) 0%, transparent 60%);
+    }
+
+    /* ── LIGHTBOX ── */
+    .pcard { cursor: pointer; }
+    .pcard:active { transform: translateY(-3px) scale(.99); }
+
+    #lb {
+      position: fixed; inset: 0; z-index: 9000;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      opacity: 0; visibility: hidden;
+      transition: opacity .3s ease, visibility .3s ease;
+    }
+    #lb.open { opacity: 1; visibility: visible; }
+
+    #lb-overlay {
+      position: absolute; inset: 0;
+      background: rgba(4,9,20,.93);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+    }
+
+    /* Box — portrait, full-height */
+    #lb-box {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 460px;
+      height: min(88vh, 820px);
+      border-radius: 20px; overflow: hidden;
+      background: #05101c;
+      box-shadow: 0 40px 100px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.06);
+      transform: scale(.88) translateY(28px);
+      transition: transform .42s cubic-bezier(.34,1.56,.64,1);
+    }
+    #lb.open #lb-box { transform: scale(1) translateY(0); }
+
+    /* Close */
+    #lb-close {
+      position: absolute; top: 14px; right: 14px; z-index: 10;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.18);
+      font-size: 1.25rem; color: var(--white); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(8px);
+      transition: background var(--tr), transform var(--tr);
+    }
+    #lb-close:hover { background: rgba(0,0,0,.8); transform: rotate(90deg) scale(1.1); }
+
+    /* Image — fills the entire box */
+    #lb-visual {
+      position: absolute; inset: 0;
+      display: flex; background: #05101c;
+    }
+    #lb-visual img {
+      flex: 1; min-width: 0; display: block;
+      object-fit: contain; width: 100%; height: 100%;
+    }
+    #lb-visual.duo img { object-fit: cover; }
+    #lb-visual.duo img:not(:last-child) { border-right: 2px solid rgba(255,255,255,.12); }
+    #lb-visual.no-img {
+      align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--primary), #1a2d5e);
+    }
+    #lb-visual i { font-size: 5rem; color: rgba(255,255,255,.2); }
+
+    /* Info overlay — gradient from bottom */
+    #lb-info {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 5;
+      background: linear-gradient(to top,
+        rgba(4,9,20,1)    0%,
+        rgba(4,9,20,.92) 40%,
+        rgba(4,9,20,.55) 70%,
+        transparent      100%
+      );
+      padding: 52px 22px 22px;
+    }
+
+    #lb-nav-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    #lb-counter {
+      font-family: var(--fh); font-size: .63rem; font-weight: 700;
+      color: rgba(255,255,255,.45); letter-spacing: .12em; text-transform: uppercase;
+    }
+    .lb-dots { display: flex; gap: 4px; align-items: center; }
+    .lb-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: rgba(255,255,255,.22); cursor: pointer;
+      transition: background var(--tr), width var(--tr), border-radius var(--tr);
+    }
+    .lb-dot.on { background: var(--cyan); width: 16px; border-radius: 3px; }
+
+    #lb-title {
+      font-family: var(--fh); font-size: 1.15rem; font-weight: 800;
+      color: var(--white); margin-bottom: 6px; line-height: 1.2;
+    }
+    #lb-desc  {
+      color: rgba(255,255,255,.62); font-size: .86rem;
+      line-height: 1.65; margin-bottom: 16px;
+    }
+    #lb-cta {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: var(--white); font-family: var(--fh); font-weight: 700; font-size: .84rem;
+      padding: 11px 22px; border-radius: 999px; text-decoration: none;
+      box-shadow: 0 4px 18px rgba(37,211,102,.3);
+      transition: transform var(--tr), box-shadow var(--tr);
+    }
+    #lb-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(37,211,102,.5); }
+
+    /* Navigation arrows — outside the box */
+    .lb-arr {
+      position: fixed; top: 50%; z-index: 9001;
+      width: 50px; height: 50px; border-radius: 50%;
+      background: rgba(255,255,255,.11); border: 1.5px solid rgba(255,255,255,.24);
+      color: var(--white); font-size: 1.75rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(10px);
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s ease, background .3s ease, transform .3s ease;
+    }
+    #lb.open .lb-arr { opacity: 1; pointer-events: all; }
+    .lb-arr:hover { background: rgba(255,255,255,.24); }
+    #lb-prev { left: max(14px, calc(50% - 285px)); transform: translateY(-50%); }
+    #lb-prev:hover { transform: translateY(-50%) translateX(-3px); }
+    #lb-next { right: max(14px, calc(50% - 285px)); transform: translateY(-50%); }
+    #lb-next:hover { transform: translateY(-50%) translateX(3px); }
+
+    @keyframes lbSlideLeft  { from { opacity:0; transform:translateX(36px); }  to { opacity:1; transform:none; } }
+    @keyframes lbSlideRight { from { opacity:0; transform:translateX(-36px); } to { opacity:1; transform:none; } }
+    #lb-visual.anim-left  { animation: lbSlideLeft  .28s ease both; }
+    #lb-visual.anim-right { animation: lbSlideRight .28s ease both; }
+
+    @media(max-width:760px) {
+      #lb { padding: 0; align-items: flex-end; }
+      #lb-box { border-radius: 20px 20px 0 0; max-width: 100%; height: 92vh; }
+      .lb-arr { display: none; }
+    }
+
+    /* ── CV IMAGE CARD ── */
+    .svcard.sv-has-img { flex-direction: column; gap: 0; padding: 0; overflow: hidden; }
+    .sv-imgw { width: 100%; height: 180px; overflow: hidden; border-radius: var(--r) var(--r) 0 0; }
+    .sv-imgw img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s ease; }
+    .sv-imgw.duo, .sv-imgw.trio { display: flex; }
+    .sv-imgw.duo img, .sv-imgw.trio img { flex: 1; min-width: 0; }
+    .sv-imgw img:not(:last-child) { border-right: 2px solid rgba(255,255,255,.08); }
+    .svcard.sv-has-img:hover .sv-imgw img { transform: scale(1.06); }
+    .sv-body { display: flex; gap: 18px; align-items: flex-start; padding: 24px 24px 28px; }
+
+    /* ── NAV VITRINE ── */
+    .nvitrine {
+      background: rgba(0,180,216,.1) !important;
+      border: 1.5px solid rgba(0,180,216,.4) !important;
+      color: var(--cyan) !important;
+      transition: background var(--tr), border-color var(--tr), color var(--tr) !important;
+    }
+    .nvitrine:hover { background: rgba(0,180,216,.22) !important; border-color: var(--cyan) !important; }
+
+    /* ── HERO VITRINE BUTTON ── */
+    .btn-v {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(0,180,216,.12); color: var(--cyan);
+      font-family: var(--fh); font-weight: 700; font-size: .88rem;
+      padding: 14px 28px; border-radius: 999px; text-decoration: none;
+      border: 1.5px solid rgba(0,180,216,.45);
+      transition: background var(--tr), border-color var(--tr), transform var(--tr);
+    }
+    .btn-v:hover { background: rgba(0,180,216,.25); border-color: var(--cyan); transform: translateY(-2px); }
+
+    /* ── VITRINE SECTION ── */
+    #vitrine {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #060D1F 0%, #0D1B3E 60%, #0a1f3a 100%);
+    }
+    #vitrine::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(circle, rgba(0,180,216,.1) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+    }
+    #vitrine::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 60% at 0% 30%, rgba(233,30,140,.1) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 100% 70%, rgba(0,180,216,.12) 0%, transparent 60%);
+    }
+
+    .vtgrid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center;
+      position: relative; z-index: 2;
+    }
+
+    .vttxt h2 {
+      font-family: var(--fh); font-size: clamp(1.7rem,3.5vw,2.6rem);
+      font-weight: 800; color: var(--white); line-height: 1.12;
+      letter-spacing: -.025em; margin-bottom: 18px;
+    }
+    .vttxt p { color: rgba(255,255,255,.65); font-size: .97rem; line-height: 1.85; margin-bottom: 28px; }
+
+    .vtfeats { list-style: none; display: flex; flex-direction: column; gap: 13px; margin-bottom: 36px; }
+    .vtfeats li { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,.82); font-size: .92rem; }
+    .vtfeats li i { color: var(--cyan); font-size: .8rem; flex-shrink: 0; }
+
+    .vtbtns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .vtmock { position: relative; }
+    .vtbrowser {
+      border-radius: 14px; overflow: hidden;
+      box-shadow: 0 24px 72px rgba(0,0,0,.5), 0 0 0 1px rgba(0,180,216,.25);
+      border: 1px solid rgba(0,180,216,.2);
+    }
+    .vtbrowser-bar {
+      height: 40px; background: rgba(255,255,255,.06);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      display: flex; align-items: center; gap: 6px; padding: 0 14px;
+    }
+    .vtdot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .vturl {
+      flex: 1; margin-left: 8px;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 6px; padding: 4px 12px;
+      font-family: var(--fb); font-size: .65rem;
+      color: rgba(255,255,255,.35); letter-spacing: .02em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .vtbrowser-content {
+      position: relative;
+      background: linear-gradient(135deg, #0a1428, #1a2d5e);
+      height: 300px; display: flex; align-items: center; justify-content: center;
+    }
+    .vtbrowser-inner { text-align: center; position: relative; z-index: 1; }
+    .vtmock-logo {
+      width: 72px; height: 72px; border-radius: 50%; object-fit: contain;
+      margin-bottom: 12px; border: 2px solid rgba(0,180,216,.45);
+      background: rgba(255,255,255,.06);
+    }
+    .vtmock-brand { font-family: var(--fh); font-weight: 800; font-size: 1.2rem; color: var(--white); margin-bottom: 3px; }
+    .vtmock-sub { font-size: .72rem; color: rgba(255,255,255,.45); margin-bottom: 20px; letter-spacing: .1em; text-transform: uppercase; }
+    .vtmock-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--orange); color: var(--white);
+      font-family: var(--fh); font-weight: 700; font-size: .84rem;
+      padding: 10px 22px; border-radius: 999px; text-decoration: none;
+      box-shadow: 0 4px 18px rgba(255,107,43,.4);
+      transition: background var(--tr), transform var(--tr);
+    }
+    .vtmock-cta:hover { background: #d9541e; transform: translateY(-2px); }
+    .vtbrowser-overlay { position: absolute; inset: 0; z-index: 2; }
+    .vtbrowser-overlay a { display: block; width: 100%; height: 100%; }
+
+    .vtfloat {
+      position: absolute; bottom: -16px; left: -16px;
+      background: var(--primary); border: 1px solid rgba(0,180,216,.4);
+      border-radius: var(--r); padding: 12px 18px;
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--fh); font-size: .78rem; font-weight: 700;
+      color: var(--white); box-shadow: 0 8px 28px rgba(0,0,0,.4);
+      animation: floatBadge 4s ease-in-out infinite;
+    }
+    .vtfloat i { color: var(--yellow); }
+
+    @media(max-width:960px) { .vtgrid { grid-template-columns: 1fr; gap: 48px; } .vtfloat { display: none; } }
+    @media(max-width:480px) {
+      .vtbtns { flex-direction: column; }
+      .vtbtns a { width: 100%; justify-content: center; }
+    }
+
+    /* ── WHATSAPP FLOAT ── */
+    .waf {
+      position: fixed; bottom: 26px; right: 26px; z-index: 999;
+      width: 56px; height: 56px; background: #25D366; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-size: 1.5rem; text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,.45);
+      transition: transform var(--tr), box-shadow var(--tr);
+    }
+    .waf:hover { transform: scale(1.1); box-shadow: 0 8px 28px rgba(37,211,102,.55); }
+
+    /* ── ACCORDION SEP ── */
+    .acc-sep { padding: 8px 0; }
+    .acc-sep-txt {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--fh); font-size: 1rem; font-weight: 700;
+      color: var(--navy); letter-spacing: .02em;
+      border: 2px solid rgba(12,30,82,.15); border-radius: 999px;
+      padding: 12px 28px; background: rgba(12,30,82,.04);
+      cursor: default;
+    }
+    .acc-sep-txt i { color: var(--cyan); animation: bounce-down 1.4s ease-in-out infinite; }
+    @keyframes bounce-down { 0%,100%{transform:translateY(0)} 50%{transform:translateY(5px)} }
+
+    /* ── ACCORDION CATEGORIAS ── */
+    #categorias { background: var(--white); }
+    .acc-wrap { display: flex; flex-direction: column; gap: 10px; margin-top: 44px; }
+    .acc-item { border-radius: 14px; overflow: hidden; border: 1.5px solid rgba(10,30,80,.09); box-shadow: 0 2px 12px rgba(0,0,0,.05); }
+    .acc-btn {
+      width: 100%; background: linear-gradient(135deg, #0C1E52, #13294b);
+      color: var(--white); border: none; cursor: pointer;
+      padding: 20px 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px; text-align: left;
+      transition: filter .2s ease;
+    }
+    .acc-btn:hover { filter: brightness(1.15); }
+    .acc-btn-inner { display: flex; align-items: center; gap: 16px; }
+    .acc-ico {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0; color: var(--cyan);
+    }
+    .acc-tag { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--cyan); display: block; margin-bottom: 2px; }
+    .acc-name { font-size: 1.05rem; font-weight: 800; color: var(--white); display: block; }
+    .acc-arrow { font-size: 1rem; color: rgba(255,255,255,.55); transition: transform .35s ease; flex-shrink: 0; }
+    .acc-btn[aria-expanded="true"] .acc-arrow { transform: rotate(180deg); }
+    .acc-body { max-height: 0; overflow: hidden; transition: max-height .55s cubic-bezier(.4,0,.2,1); background: #f8fafc; }
+    .acc-body.open { max-height: 9000px; }
+    .acc-body-inner { padding: 32px 16px; }
+    .acc-body-inner .cv-install { background: linear-gradient(135deg, #0C1E52 0%, #0d2354 100%); border-radius: 16px; padding: 8px; display: flex; justify-content: center; }
+    .acc-body-inner .cv-install .plcard { margin: 0 auto; }
+    @media(max-width:640px) {
+      .acc-body-inner { padding: 20px 10px; }
+      .acc-btn { padding: 16px 14px; }
+      .acc-ico { width: 38px; height: 38px; font-size: 1rem; }
+      .acc-name { font-size: .95rem; }
+    }
+
+    /* ── RESPONSIVIDADE GLOBAL ── */
+
+    /* Breakpoint 960px — tablet landscape */
+    @media(max-width:960px) {
+      /* mvv (missão/visão/valores) para 1 coluna já coberto, mas garantir gap menor */
+      .mvv { gap: 16px; }
+      /* Accordion pgrid para 2 colunas dentro do body */
+      .acc-body-inner .pgrid { grid-template-columns: repeat(2,1fr); }
+    }
+
+    /* Breakpoint 768px — tablet portrait */
+    @media(max-width:768px) {
+      /* pimg e pimg-duo: reduzir altura para não ocupar muito espaço */
+      .pimg      { height: 170px; }
+      .pimg-duo  { height: 170px; }
+      /* plcard dentro do accordion — padding menor */
+      .acc-body-inner .cv-install .plcard { padding: 30px 22px; }
+      .acc-body-inner .cv-install .plcard h3 { font-size: 1.4rem; }
+      /* hstats — reduzir gap e tamanho dos números */
+      .hstats { gap: 24px; }
+      .stat-n { font-size: 1.75rem; }
+      /* acc-btn: garantir alinhamento em gap reduzido */
+      .acc-btn-inner { gap: 12px; }
+      /* acc-tag longa (ex: "Brindes Corporativos") — truncar se necessário */
+      .acc-tag { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
+    }
+
+    /* Breakpoint 640px — mobile médio */
+    @media(max-width:640px) {
+      /* plcard no accordion — padding mais compacto */
+      .acc-body-inner .cv-install { padding: 4px; }
+      .acc-body-inner .cv-install .plcard { padding: 24px 16px; border-radius: 14px; }
+      .acc-body-inner .cv-install .plcard h3 { font-size: 1.2rem; }
+      .acc-body-inner .cv-install .plcard p  { font-size: .85rem; margin-bottom: 24px; }
+      /* plfeat dentro do accordion */
+      .acc-body-inner .plfeat { gap: 7px; }
+      .acc-body-inner .pff { font-size: .76rem; padding: 7px 10px; }
+      /* acc-tag sem truncar neste breakpoint — permitir wrap */
+      .acc-tag { white-space: normal; max-width: 140px; line-height: 1.2; }
+    }
+
+    /* Breakpoint 480px — mobile pequeno */
+    @media(max-width:480px) {
+      /* pgrid dentro do accordion: 1 coluna */
+      .acc-body-inner .pgrid { grid-template-columns: 1fr; }
+      /* plcard: padding mínimo */
+      .acc-body-inner .cv-install .plcard { padding: 20px 14px; }
+      .acc-body-inner .cv-install .plcard h3 { font-size: 1.1rem; }
+      /* acc-btn: reduzir gap para não estourar */
+      .acc-btn { gap: 8px; }
+      .acc-btn-inner { gap: 8px; }
+      /* acc-tag: max-width menor */
+      .acc-tag { max-width: 110px; }
+      /* hstats: wrap em coluna se necessário */
+      .hstats { flex-wrap: wrap; gap: 16px; justify-content: center; }
+      /* btn-cta-contact fora do footer */
+      .btn-cta-contact { width: 100%; justify-content: center; font-size: .88rem; padding: 14px 20px; }
+      /* vtbtns já tem flex-direction:column — garantir que os links fiquem com display:flex */
+      .vtbtns a { display: flex; }
+      /* container: reduzir padding lateral em telas muito pequenas */
+      .container { padding: 0 16px; }
+    }
+
+    /* Breakpoint 380px — mobile muito pequeno */
+    @media(max-width:380px) {
+      h1 { font-size: clamp(2rem, 12vw, 2.8rem); }
+      .hbtns { gap: 8px; }
+      .btn-p, .btn-o, .btn-v { font-size: .82rem; padding: 12px 20px; }
+      .stat-n { font-size: 1.4rem; }
+      .stat-l { font-size: .6rem; }
+      .acc-btn { padding: 14px 10px; gap: 6px; }
+      .acc-ico { width: 34px; height: 34px; font-size: .9rem; border-radius: 8px; }
+      .acc-name { font-size: .85rem; }
+      .acc-tag { font-size: .6rem; max-width: 100px; }
+      /* plcard dentro do accordion */
+      .acc-body-inner .cv-install .plcard { padding: 18px 12px; }
+      .acc-body-inner .cv-install .plcard h3 { font-size: 1rem; }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header" role="banner">
+  <div class="container hi">
+    <a href="#inicio" class="logo" aria-label="Visual Gráfica — página inicial">
+      <img src="./1780430248582_whatsapp_image_2026_06_02_at_16_19_53.jpeg" alt="Logo Visual Gráfica">
+    </a>
+    <nav id="mainnav" role="navigation" aria-label="Menu principal">
+      <a href="#inicio" class="nav-inicio">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#contato">Contato</a>
+      <a href="vitrine.html" class="nvitrine"><i class="fas fa-store" aria-hidden="true"></i> Vitrine</a>
+      <a href="https://wa.me/5551981873989" class="ncta" aria-label="Fale conosco pelo WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i> Orçamento
+      </a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainnav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="inicio" aria-label="Apresentação da empresa">
+  <div class="hbg" aria-hidden="true">
+    <div class="hdots"></div>
+    <div class="hdiag"></div>
+    <div class="hglow"></div>
+    <canvas id="hparticles" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"></canvas>
+    <div class="hbar"></div>
+  </div>
+  <div class="container">
+    <div class="hero-in">
+      <div class="hc">
+        <h1>Visual<span class="cy">Gráfica</span></h1>
+        <p class="htag">Visual Gráfica – Sua marca em destaque, com a qualidade que faz a diferença.</p>
+        <div class="hbtns">
+          <a href="https://wa.me/5551981873989" class="btn-p" aria-label="Solicitar orçamento pelo WhatsApp">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i> Solicitar orçamento
+          </a>
+          <a href="#produtos" class="btn-o">
+            <i class="fas fa-arrow-down" aria-hidden="true"></i> Ver produtos
+          </a>
+          <a href="vitrine.html" class="btn-v">
+            <i class="fas fa-store" aria-hidden="true"></i> Ver vitrine
+          </a>
+        </div>
+        <div class="hstats" aria-label="Números da empresa">
+          <div>
+            <div class="stat-n" data-count="7">7+</div>
+            <div class="stat-l">Anos de mercado</div>
+          </div>
+          <div>
+            <div class="stat-n" data-count="100">+100</div>
+            <div class="stat-l">Clientes atendidos</div>
+          </div>
+          <div>
+            <div class="stat-n">30+</div>
+            <div class="stat-l">Produtos e categorias</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div" aria-hidden="true"></div>
+
+<!-- SOBRE -->
+<section id="sobre" aria-labelledby="sobre-h2">
+  <div class="container">
+    <div class="sgrid">
+      <div class="stxt reveal-left">
+        <h3>Nossa história</h3>
+        <h2 id="sobre-h2">Tradição, paixão e mais de 30 anos de experiência gráfica</h2>
+        <p>Fundada em 2019 por Almiro Acosta, a Visual Gráfica nasceu da paixão pelo universo gráfico e do desejo de transformar ideias em soluções que agregam valor aos negócios de seus clientes. A empresa tem suas raízes na tradição familiar, inspirada por seu Pai Joel Acosta, profissional do setor gráfico desde os 14 anos de idade, que dedicou sua vida à arte gráfica e transmitiu esse conhecimento às futuras gerações.</p>
+        <p>Com uma equipe formada por profissionais que somam mais de 30 anos de experiência no mercado gráfico, a Visual Gráfica alia conhecimento técnico, inovação e comprometimento para oferecer produtos e serviços de alta qualidade.</p>
+        <p>Atuamos nas áreas de Materiais Gráficos, etiquetas, ribbons e comunicação visual, desenvolvendo soluções personalizadas que atendem às necessidades de empresas de diversos segmentos. Nosso compromisso é garantir excelência em cada projeto, oferecendo atendimento próximo, qualidade e atenção aos detalhes.</p>
+        <p>Mais do que uma gráfica, somos parceiros de nossos clientes, contribuindo para fortalecer marcas, destacar produtos e criar uma comunicação visual eficiente e impactante.</p>
+      </div>
+      <div class="simg-w reveal-right">
+        <img src="./1780430248582_whatsapp_image_2026_06_02_at_16_19_53.jpeg" alt="Visual Gráfica — impressão e comunicação visual" class="simg-m">
+        <div class="simg-a" aria-hidden="true">
+          <span class="big-n">30+</span>Anos de experiência coletiva no mercado gráfico
+        </div>
+      </div>
+    </div>
+
+    <div class="sh reveal">
+      <span class="tag light">Propósito</span>
+      <h2 class="st">Missão, visão e valores</h2>
+      <p class="sd">Os princípios que guiam cada projeto entregue.</p>
+    </div>
+
+    <div class="mvv">
+      <div class="mcard reveal">
+        <div class="mico"><i class="fas fa-bullseye" aria-hidden="true"></i></div>
+        <h3>Missão</h3>
+        <p>Atuar com experiência na prestação de serviços, priorizando a valorização dos clientes e o respeito ao meio ambiente com gestão profissionalizada e personalizada.</p>
+      </div>
+      <div class="mcard reveal" style="transition-delay:.12s">
+        <div class="mico"><i class="fas fa-eye" aria-hidden="true"></i></div>
+        <h3>Visão</h3>
+        <p>Ser referência no mercado em que atuamos, reconhecidos pela qualidade, comprometimento e inovação nos serviços gráficos que oferecemos.</p>
+      </div>
+      <div class="mcard reveal" style="transition-delay:.24s">
+        <div class="mico"><i class="fas fa-gem" aria-hidden="true"></i></div>
+        <h3>Valores</h3>
+        <div class="vtags" role="list">
+          <span class="vtag" role="listitem">Confiança</span>
+          <span class="vtag" role="listitem">Eficácia</span>
+          <span class="vtag" role="listitem">Ética</span>
+          <span class="vtag" role="listitem">Liderança</span>
+          <span class="vtag" role="listitem">Responsabilidade</span>
+          <span class="vtag" role="listitem">Sustentabilidade</span>
+          <span class="vtag" role="listitem">Transparência</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUTOS -->
+<section id="produtos" aria-labelledby="pr-h2">
+  <div class="container">
+    <div class="sh reveal">
+      <span class="tag light">Linha completa</span>
+      <h2 class="st st-grad" id="pr-h2">Nossos Produtos</h2>
+      <p class="sd">Ampla linha de produtos gráficos e personalizados para todas as necessidades da sua empresa.</p>
+    </div>
+    <div class="pgrid">
+      <div class="pcard reveal-scale">
+        <img src="images/cartoes.jpeg" alt="Materiais gráficos" class="pimg" loading="lazy">
+        <h3>Materiais Gráficos</h3>
+        <p>Cartões, folders, catálogos, blocos e muito mais — impressos de alta qualidade para fortalecer sua marca.</p>
+      </div>
+      <div class="pcard reveal-scale" style="transition-delay:.06s">
+        <div class="pimg-duo">
+          <img src="images/etiquetas-nova.jpeg" alt="Etiquetas Poly Flexo" loading="lazy">
+          <img src="images/ribbons-nova.jpeg" alt="Ribbons para impressão térmica" loading="lazy">
+        </div>
+        <h3>Etiquetas & Ribbons</h3>
+        <p>Etiquetas Poly Flexo e ribbons (cera, resina, misto) para impressão térmica — soluções completas para identificação e rastreabilidade.</p>
+      </div>
+      <div class="pcard reveal-scale" style="transition-delay:.12s">
+        <img src="images/camisetas-dryfit.jpeg" alt="Produtos personalizados" class="pimg" loading="lazy">
+        <h3>Personalizados</h3>
+        <p>Camisas, canecas, taças, sacolas e dezenas de outros produtos com a identidade da sua empresa.</p>
+      </div>
+      <div class="pcard reveal-scale" style="transition-delay:.18s">
+        <img src="images/wind banner.jpeg" alt="Comunicação visual" class="pimg" loading="lazy">
+        <h3>Comunicação Visual</h3>
+        <p>Fachadas, banners, adesivos, totens e muito mais para destacar sua marca no ponto de venda.</p>
+      </div>
+      <div class="pcard reveal-scale" style="transition-delay:.24s">
+        <img src="images/canecas.jpeg" alt="Brindes corporativos" class="pimg" loading="lazy">
+        <h3>Brindes</h3>
+        <p>Canetas, agendas, calendários, mouse pads e outros brindes personalizados para fidelizar clientes.</p>
+      </div>
+    </div>
+
+    <div class="acc-sep reveal" style="margin-top:60px;text-align:center;">
+      <p class="acc-sep-txt"><i class="fas fa-chevron-down" aria-hidden="true"></i> Clique e veja todos nossos produtos</p>
+    </div>
+    <div class="acc-wrap">
+
+      <!-- 1. MATERIAIS GRÁFICOS -->
+      <div class="acc-item reveal">
+        <button class="acc-btn" aria-expanded="false" aria-controls="acc-body-mg">
+          <div class="acc-btn-inner">
+            <div class="acc-ico"><i class="fas fa-print" aria-hidden="true"></i></div>
+            <div>
+              <span class="acc-tag">Impressão</span>
+              <span class="acc-name">Materiais Gráficos</span>
+            </div>
+          </div>
+          <i class="fas fa-chevron-down acc-arrow" aria-hidden="true"></i>
+        </button>
+        <div class="acc-body" id="acc-body-mg" role="region">
+          <div class="acc-body-inner">
+            <div class="pgrid">
+              <div class="pcard">
+                <div class="pimg-duo">
+                  <img src="images/cartoes.jpeg" alt="Cartões de visita" loading="lazy">
+                  <img src="images/cartoes1.jpeg" alt="Cartões de visita personalizados" loading="lazy">
+                </div>
+                <h3>Cartões de Visitas</h3>
+                <p>Cartões de visita simples e executivos com acabamento couchê, laminação, hot stamping e muito mais.</p>
+              </div>
+              <div class="pcard">
+                <div class="pimg-duo">
+                  <img src="images/folder.jpeg" alt="Folder personalizado" loading="lazy">
+                  <img src="images/folder-couche.jpeg" alt="Folder couchê" loading="lazy">
+                </div>
+                <h3>Folder</h3>
+                <p>Folders couchê personalizados com design profissional para divulgar sua empresa e produtos.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/pastas.jpeg" alt="Pastas personalizadas" class="pimg" loading="lazy">
+                <h3>Pastas</h3>
+                <p>Pastas personalizadas para apresentações corporativas e eventos com acabamento profissional.</p>
+              </div>
+              <div class="pcard">
+                <div class="pimg-duo">
+                  <img src="images/catalogos.jpg" alt="Catálogos personalizados" loading="lazy">
+                  <img src="images/catalogos2.jpeg" alt="Catálogo impresso profissional" loading="lazy">
+                </div>
+                <h3>Catálogos</h3>
+                <p>Catálogos impressos em diversas gramaturas e acabamentos para apresentar seus produtos com elegância.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/comandas personalizadas.jpeg" alt="Comandas personalizadas" class="pimg" loading="lazy">
+                <h3>Comandas</h3>
+                <p>Comandas personalizadas para restaurantes, bares e estabelecimentos comerciais com identidade visual.</p>
+              </div>
+              <div class="pcard">
+                <div class="pimg-duo">
+                  <img src="images/blocos.jpg" alt="Blocos de anotações personalizados" loading="lazy">
+                  <img src="images/blocos-2.jpeg" alt="Blocos e comandas personalizadas" loading="lazy">
+                </div>
+                <h3>Blocos</h3>
+                <p>Blocos de anotações personalizados com logo e dados da sua empresa, ideais para uso corporativo.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/certificados.jpg" alt="Certificados personalizados" class="pimg" loading="lazy">
+                <h3>Certificados</h3>
+                <p>Certificados personalizados em papel especial ou couchê para cursos, treinamentos e premiações.</p>
+              </div>
+              <div class="pcard">
+                <div class="pimg-duo">
+                  <img src="images/displays.png" alt="Display de mesa personalizado" loading="lazy" style="object-fit:contain;background:#f4f7fb;">
+                  <img src="images/display-2.jpeg" alt="Display porta-folder Visual Gráfica" loading="lazy">
+                </div>
+                <h3>Display</h3>
+                <p>Displays de mesa e balcão personalizados em acrílico ou papel para comunicação visual no PDV.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/envelope.jpeg" alt="Envelopes personalizados" class="pimg" loading="lazy">
+                <h3>Papéis Timbrados e Envelopes</h3>
+                <p>Papéis timbrados e envelopes personalizados para comunicações oficiais e correspondências corporativas.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/tags-executivas.jpg" alt="Tags executivas personalizadas" class="pimg" loading="lazy" style="object-fit:contain;background:#f4f7fb;">
+                <h3>Tags Executivo</h3>
+                <p>Tags executivas personalizadas com acabamento premium para identificação de produtos e embalagens.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/caixas-pequenos-formatos.jpeg" alt="Caixas em pequenos formatos personalizadas" class="pimg" loading="lazy">
+                <h3>Caixas em Pequenos Formatos</h3>
+                <p>Caixas personalizadas em pequenos formatos — soluções sob medida para embalagens de produtos, presentes e brindes especiais.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. PRODUTOS PERSONALIZADOS -->
+      <div class="acc-item reveal" style="transition-delay:.1s">
+        <button class="acc-btn" aria-expanded="false" aria-controls="acc-body-pp">
+          <div class="acc-btn-inner">
+            <div class="acc-ico"><i class="fas fa-star" aria-hidden="true"></i></div>
+            <div>
+              <span class="acc-tag">Personalização</span>
+              <span class="acc-name">Produtos Personalizados</span>
+            </div>
+          </div>
+          <i class="fas fa-chevron-down acc-arrow" aria-hidden="true"></i>
+        </button>
+        <div class="acc-body" id="acc-body-pp" role="region">
+          <div class="acc-body-inner">
+            <div class="pgrid">
+              <div class="pcard">
+                <img src="images/produtos personalizados.jpeg" alt="Cortinas personalizadas" class="pimg" loading="lazy">
+                <h3>Cortinas</h3>
+                <p>Cortinas personalizadas com identidade visual da sua marca para decoração e comunicação em espaços corporativos.</p>
+              </div>
+              <div class="pcard">
+                <div class="pimg-duo">
+                  <img src="images/Sacola térmica.jpeg" alt="Sacola térmica personalizada" loading="lazy">
+                  <img src="images/sacola termica.jpeg" alt="Sacola térmica personalizada" loading="lazy">
+                </div>
+                <h3>Sacolas Térmicas</h3>
+                <p>Sacolas térmicas personalizadas com logo da sua empresa, ideais para brindes e entregas com qualidade.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/canecascs.jpeg" alt="Canecas personalizadas" class="pimg" loading="lazy">
+                <h3>Canecas Personalizadas</h3>
+                <p>Canecas personalizadas com impressão de alta qualidade, ideais para brindes corporativos e presentes especiais.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/tacasvg.jpeg" alt="Taças personalizadas" class="pimg" loading="lazy">
+                <h3>Taças</h3>
+                <p>Taças personalizadas com gravação ou impressão da sua marca, perfeitas para brindes e eventos especiais.</p>
+              </div>
+              <div class="pcard">
+                <div class="pimg-duo">
+                  <img src="images/totem de comunicação.jpeg" alt="Totem de comunicação visual" loading="lazy">
+                  <img src="images/totem-nova.jpeg" alt="Totem triangular personalizado" loading="lazy">
+                </div>
+                <h3>Totem em Diversos Formatos</h3>
+                <p>Totens personalizados em diversos formatos para comunicação visual em pontos de venda e espaços de exposição.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/totem-modular-cubo.jpeg" alt="Totem modular cubo personalizado" class="pimg" loading="lazy">
+                <h3>Totem Modular Cubo</h3>
+                <p>Totens modulares em cubo personalizados para comunicação visual em pontos de venda e eventos.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/capachovg.jpeg" alt="Capachos personalizados" class="pimg" loading="lazy">
+                <h3>Capachos</h3>
+                <p>Capachos personalizados com logo ou mensagem da sua marca para recepção e ambientação corporativa.</p>
+              </div>
+              <div class="pcard">
+                <div class="pimg-duo">
+                  <img src="images/camisetas-dryfit.jpeg" alt="Camisas personalizadas" loading="lazy">
+                  <img src="images/camisetas.jpeg" alt="Camisetas personalizadas" loading="lazy">
+                </div>
+                <h3>Camisas</h3>
+                <p>Camisas personalizadas para uniformes, eventos e times. Variedade de tecidos e acabamentos.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/camisas-bordadas.jpeg" alt="Camisas bordadas personalizadas" class="pimg" loading="lazy">
+                <h3>Camisas Bordadas</h3>
+                <p>Bordado de alta qualidade com a identidade da sua empresa — ideal para uniformes corporativos e presentes exclusivos.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/bandeiras.jpeg" alt="Bandeiras personalizadas" class="pimg" loading="lazy">
+                <h3>Bandeiras</h3>
+                <p>Bandeiras em tecido leve e resistente com impressão de alta qualidade. Sua marca onde você for!</p>
+              </div>
+              <div class="pcard">
+                <img src="images/stopper-nova.jpeg" alt="Stopper personalizado para PDV" class="pimg" loading="lazy">
+                <h3>Stopper</h3>
+                <p>Stoppers personalizados para PDV — chamativos, práticos e eficazes na comunicação em pontos de venda.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/caixas-pequenos-formatos.jpeg" alt="Caixas em pequenos formatos personalizadas" class="pimg" loading="lazy">
+                <h3>Caixas em Pequenos Formatos</h3>
+                <p>Caixas personalizadas em pequenos formatos, soluções sob medida para embalagens e presentes especiais.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/wobblers-nova.jpeg" alt="Wobblers personalizados para PDV" class="pimg" loading="lazy">
+                <h3>Wobblers</h3>
+                <p>Wobblers personalizados que se movimentam e chamam a atenção do consumidor no ponto de venda.</p>
+              </div>
+              <div class="pcard">
+                <div class="pimg-duo">
+                  <img src="images/sacolas.jpeg" alt="Sacola ecobag personalizada" loading="lazy">
+                  <img src="images/sacolas-2.jpeg" alt="Sacola ecobag estampada" loading="lazy">
+                  <img src="images/sacolas1.jpeg" alt="Sacola ecobag" loading="lazy">
+                </div>
+                <h3>Sacolas</h3>
+                <p>Sacolas em tecido não-tecido ou algodão, com impressão personalizada da sua marca.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/expositores-nova.jpeg" alt="Expositores personalizados para PDV" class="pimg" loading="lazy">
+                <h3>Expositor</h3>
+                <p>Expositores personalizados para PDV — ideais para organizar e destacar produtos no ponto de venda.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/caixas.jpeg" alt="Caixas personalizadas" class="pimg" loading="lazy">
+                <h3>Caixas Personalizadas</h3>
+                <p>Caixas personalizadas com impressão da sua marca, ideais para presentes, e-commerce e embalagens especiais.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. ETIQUETAS & RIBBONS -->
+      <div class="acc-item reveal" style="transition-delay:.2s">
+        <button class="acc-btn" aria-expanded="false" aria-controls="acc-body-er">
+          <div class="acc-btn-inner">
+            <div class="acc-ico"><i class="fas fa-tag" aria-hidden="true"></i></div>
+            <div>
+              <span class="acc-tag">Poly Flexo</span>
+              <span class="acc-name">Etiquetas &amp; Ribbons</span>
+            </div>
+          </div>
+          <i class="fas fa-chevron-down acc-arrow" aria-hidden="true"></i>
+        </button>
+        <div class="acc-body" id="acc-body-er" role="region">
+          <div class="acc-body-inner">
+            <div class="pgrid">
+              <div class="pcard">
+                <div class="pimg-duo">
+                  <img src="images/etiquetas-nova.jpeg" alt="Etiquetas Poly Flexo" loading="lazy">
+                  <img src="images/etiquetas-2.jpeg" alt="Rolos de etiquetas Poly Flexo" loading="lazy">
+                </div>
+                <h3>Etiquetas Poly Flexo</h3>
+                <p>Etiquetas em poliéster e flexo personalizadas em diversos formatos, materiais e acabamentos para produtos e embalagens.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/tag-etiqueta.jpeg" alt="Tag Thermo Flexo" class="pimg" loading="lazy">
+                <h3>Tag Thermo Flexo</h3>
+                <p>Tags térmicas Poly Flexo — identificação profissional de alta qualidade para roupas, acessórios e produtos em geral.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/ribbon-cera.jpeg" alt="Ribbon Cera para impressão térmica" class="pimg" loading="lazy">
+                <h3>Ribbon Cera</h3>
+                <p>Ribbon cera de alta performance para impressão em etiquetas de papel — ótimo custo-benefício para aplicações gerais.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/ribbon-resina.jpeg" alt="Ribbon Resina para impressão térmica" class="pimg" loading="lazy">
+                <h3>Ribbon Resina</h3>
+                <p>Ribbon resina para etiquetas sintéticas — alta resistência a abrasão, produtos químicos e temperatura.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/ribbon-misto.jpeg" alt="Ribbon Misto para impressão térmica" class="pimg" loading="lazy">
+                <h3>Ribbon Misto</h3>
+                <p>Ribbon misto (cera-resina) — equilíbrio entre durabilidade e custo, ideal para etiquetas semi-gloss e aplicações variadas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. BRINDES -->
+      <div class="acc-item reveal" style="transition-delay:.3s">
+        <button class="acc-btn" aria-expanded="false" aria-controls="acc-body-br">
+          <div class="acc-btn-inner">
+            <div class="acc-ico"><i class="fas fa-gift" aria-hidden="true"></i></div>
+            <div>
+              <span class="acc-tag">Brindes Corporativos</span>
+              <span class="acc-name">Brindes</span>
+            </div>
+          </div>
+          <i class="fas fa-chevron-down acc-arrow" aria-hidden="true"></i>
+        </button>
+        <div class="acc-body" id="acc-body-br" role="region">
+          <div class="acc-body-inner">
+            <div class="pgrid" style="max-width:900px;margin:0 auto;">
+              <div class="pcard">
+                <img src="images/canetasvg.jpeg" alt="Canetas personalizadas" class="pimg" loading="lazy">
+                <h3>Canetas Personalizadas</h3>
+                <p>Canetas com logo e dados da sua empresa — brindes práticos e presentes no dia a dia dos clientes.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/canecas-2.jpeg" alt="Caneca personalizada com logo" class="pimg" loading="lazy">
+                <h3>Canecas Personalizadas</h3>
+                <p>Canecas com impressão personalizada, ideais para brindes corporativos e presentes especiais.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/agenda-nova.jpeg" alt="Agendas personalizadas" class="pimg" loading="lazy">
+                <h3>Agendas Personalizadas</h3>
+                <p>Agendas personalizadas com design profissional e logo da sua empresa — úteis e marcantes.</p>
+              </div>
+              <div class="pcard">
+                <div class="pimg-duo">
+                  <img src="images/calendario1.jpeg" alt="Calendário de mesa personalizado" loading="lazy">
+                  <img src="images/calendario2.jpeg" alt="Calendário de mesa personalizado" loading="lazy">
+                </div>
+                <h3>Calendário de Mesa</h3>
+                <p>Calendários de mesa personalizados com sua marca presente todos os dias do ano na mesa do cliente.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/mousepad-nova.jpeg" alt="Mouse pad personalizado" class="pimg" loading="lazy">
+                <h3>Mouse Pad</h3>
+                <p>Mouse pads personalizados com logo e arte da sua empresa — visibilidade constante na área de trabalho.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. COMUNICAÇÃO VISUAL -->
+      <div class="acc-item reveal" style="transition-delay:.4s">
+        <button class="acc-btn" aria-expanded="false" aria-controls="acc-body-cv">
+          <div class="acc-btn-inner">
+            <div class="acc-ico"><i class="fas fa-bullhorn" aria-hidden="true"></i></div>
+            <div>
+              <span class="acc-tag">Visual</span>
+              <span class="acc-name">Comunicação Visual</span>
+            </div>
+          </div>
+          <i class="fas fa-chevron-down acc-arrow" aria-hidden="true"></i>
+        </button>
+        <div class="acc-body" id="acc-body-cv" role="region">
+          <div class="acc-body-inner">
+            <div class="pgrid">
+              <div class="pcard">
+                <img src="images/wind banner.jpeg" alt="Wind Banner" class="pimg" loading="lazy">
+                <h3>Wind Banner</h3>
+                <p>Banners verticais articulados ideais para eventos, feiras e pontos de venda com movimento e impacto visual.</p>
+              </div>
+              <div class="pcard">
+                <div class="pimg-duo">
+                  <img src="images/blackdrop.jpeg" alt="Backdrop" loading="lazy">
+                  <img src="images/BackDrop.jpeg" alt="Backdrop personalizado" loading="lazy">
+                </div>
+                <h3>Backdrop</h3>
+                <p>Painéis de fundo personalizados de grande formato para eventos, entrevistas e estúdios fotográficos com impressão de alta definição.</p>
+              </div>
+              <div class="pcard">
+                <div class="pimg-duo">
+                  <img src="images/fachadas.jpeg" alt="Fachada" loading="lazy">
+                  <img src="images/fachadas1.jpeg" alt="Fachada" loading="lazy">
+                  <img src="images/fachadas2.jpeg" alt="Fachada" loading="lazy">
+                </div>
+                <h3>Fachadas</h3>
+                <p>Fachadas impressionantes com materiais resistentes e impressão de alta definição para dar visibilidade ao seu negócio.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/placa ps comunicação visual.jpeg" alt="Placas PS" class="pimg" loading="lazy">
+                <h3>Placas PS</h3>
+                <p>Placas em poliestireno e demais materiais para sinalização interna e externa com identidade visual profissional.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/banner-nova.jpeg" alt="Banner lona personalizado" class="pimg" loading="lazy">
+                <h3>Banner</h3>
+                <p>Banners lona em diversos formatos e tamanhos com impressão digital de alta qualidade para comunicação visual de impacto.</p>
+              </div>
+              <div class="pcard">
+                <div class="pimg-duo">
+                  <img src="images/adesivos1.jpeg" alt="Adesivos personalizados" loading="lazy">
+                  <img src="images/adesivos2.jpeg" alt="Adesivos na vitrine" loading="lazy">
+                </div>
+                <h3>Adesivos</h3>
+                <ul class="pcard-list">
+                  <li>Adesivos para vitrines comerciais</li>
+                  <li>Adesivação de fachadas</li>
+                  <li>Vinil impresso e recorte eletrônico</li>
+                  <li>Adesivo perfurado (Perfurit)</li>
+                  <li>Sinalização interna e externa</li>
+                  <li>Personalização de vidros e ambientes</li>
+                </ul>
+              </div>
+              <div class="pcard">
+                <img src="images/envelopamento-geladeira.jpeg" alt="Envelopamento de geladeira personalizado" class="pimg" loading="lazy">
+                <h3>Envelopamento de Geladeira</h3>
+                <p>Envelopamento completo de geladeiras com vinil impresso de alta definição — transforme eletrodomésticos em comunicação visual impactante.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/ima-automotivo.jpeg" alt="Imã automotivo personalizado" class="pimg" loading="lazy">
+                <h3>Imã Automotivo</h3>
+                <p>Imãs automotivos personalizados com sua marca — solução prática e econômica para identificação de frota e publicidade móvel.</p>
+              </div>
+            </div>
+            <div class="cv-install" style="margin-top:40px;">
+              <div class="plcard">
+                <div class="plbadge">Serviço completo</div>
+                <h3>Confecção e instalação profissional</h3>
+                <p>Oferecemos o serviço completo de comunicação visual: desde o desenvolvimento criativo e produção do material até a instalação no local. Nossa equipe especializada garante acabamento impecável, materiais de qualidade e atendimento personalizado para o seu negócio.</p>
+                <div class="plfeat">
+                  <div class="pff"><i class="fas fa-check" aria-hidden="true"></i> Wind Banner e Backdrop</div>
+                  <div class="pff"><i class="fas fa-check" aria-hidden="true"></i> Fachadas e placas</div>
+                  <div class="pff"><i class="fas fa-check" aria-hidden="true"></i> Banners e adesivos</div>
+                  <div class="pff"><i class="fas fa-check" aria-hidden="true"></i> Instalação profissional</div>
+                  <div class="pff"><i class="fas fa-check" aria-hidden="true"></i> Materiais de qualidade</div>
+                  <div class="pff"><i class="fas fa-check" aria-hidden="true"></i> Atendimento personalizado</div>
+                </div>
+                <a href="https://wa.me/5551981873989" class="btn-p" style="font-size:1rem;padding:15px 40px" aria-label="Solicitar orçamento pelo WhatsApp">
+                  <i class="fab fa-whatsapp" aria-hidden="true"></i> Solicitar orçamento
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="div" aria-hidden="true"></div>
+
+<!-- VITRINE SECTION -->
+<section id="vitrine" aria-labelledby="vt-h2">
+  <div class="container">
+    <div class="vtgrid">
+
+      <!-- TEXTO + FEATURES -->
+      <div class="vttxt reveal-left">
+        <span class="tag dark">Vitrine Online</span>
+        <h2 id="vt-h2">Explore nossa <span class="st-grad">Vitrine Digital</span></h2>
+        <p>Navegue por toda a nossa linha de produtos, visualize detalhes e solicite seu orçamento com apenas alguns cliques — de qualquer dispositivo, a qualquer hora.</p>
+        <ul class="vtfeats">
+          <li><i class="fas fa-check-circle" aria-hidden="true"></i> Catálogo completo atualizado em tempo real</li>
+          <li><i class="fas fa-check-circle" aria-hidden="true"></i> Orçamento em poucos cliques</li>
+          <li><i class="fas fa-check-circle" aria-hidden="true"></i> Acesso de qualquer dispositivo</li>
+          <li><i class="fas fa-check-circle" aria-hidden="true"></i> Atendimento rápido via WhatsApp</li>
+        </ul>
+        <div class="vtbtns">
+          <a href="vitrine.html" class="btn-p" aria-label="Acessar vitrine de produtos Visual Gráfica">
+            <i class="fas fa-store" aria-hidden="true"></i> Acessar vitrine
+          </a>
+          <a href="https://wa.me/5551981873989" class="btn-o" aria-label="Falar no WhatsApp">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- MOCKUP BROWSER -->
+      <div class="vtmock reveal-right">
+        <div class="vtbrowser">
+          <div class="vtbrowser-bar">
+            <span class="vtdot" style="background:#FF5F57;"></span>
+            <span class="vtdot" style="background:#FEBC2E;"></span>
+            <span class="vtdot" style="background:#28C840;"></span>
+            <div class="vturl">almirovisualgrafica.egestor.com.br/vitrine/</div>
+          </div>
+          <div class="vtbrowser-content">
+            <div class="vtbrowser-inner">
+              <img src="./1780430248582_whatsapp_image_2026_06_02_at_16_19_53.jpeg" alt="Logo Visual Gráfica" class="vtmock-logo">
+              <p class="vtmock-brand">Visual Gráfica</p>
+              <p class="vtmock-sub">Vitrine de produtos</p>
+              <a href="vitrine.html" class="vtmock-cta">
+                <i class="fas fa-store" aria-hidden="true"></i> Abrir vitrine
+              </a>
+            </div>
+            <div class="vtbrowser-overlay"><a href="vitrine.html" aria-label="Acessar vitrine"></a></div>
+          </div>
+        </div>
+        <div class="vtfloat" aria-hidden="true">
+          <i class="fas fa-star"></i>
+          <span>+30 categorias disponíveis</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" aria-labelledby="ct-h2">
+  <div class="container">
+    <div class="sh reveal">
+      <span class="tag light">Entre em contato</span>
+      <h2 class="st" id="ct-h2">Fale conosco</h2>
+      <p class="sd">Estamos prontos para atender você e encontrar a melhor solução para o seu projeto.</p>
+    </div>
+    <div class="ci reveal-left">
+        <h3>Informações de contato</h3>
+        <h2>Solicite um orçamento sem compromisso</h2>
+        <p>Entre em contato pelo WhatsApp, e-mail ou venha nos visitar. Atendemos com atenção personalizada a cada cliente.</p>
+        <div class="citems">
+          <div class="citem">
+            <div class="cico"><i class="fab fa-whatsapp" aria-hidden="true"></i></div>
+            <div class="ctxt">
+              <strong>WhatsApp</strong>
+              <a href="https://wa.me/5551981873989" aria-label="Enviar mensagem pelo WhatsApp">(51) 98187-3989</a>
+            </div>
+          </div>
+          <div class="citem">
+            <div class="cico"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+            <div class="ctxt">
+              <strong>E-mail</strong>
+              <a href="mailto:graficavisualcomercial@gmail.com">graficavisualcomercial@gmail.com</a>
+            </div>
+          </div>
+          <div class="citem">
+            <div class="cico"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></div>
+            <div class="ctxt">
+              <strong>Endereço</strong>
+              <span>Rua Benjamin Constant, 578 — Novo Hamburgo, Rio Grande do Sul</span>
+            </div>
+          </div>
+          <div class="citem">
+            <div class="cico"><i class="fas fa-clock" aria-hidden="true"></i></div>
+            <div class="ctxt">
+              <strong>Horário de atendimento</strong>
+              <span>Segunda a sexta-feira</span>
+            </div>
+          </div>
+        </div>
+        <a href="https://wa.me/5551981873989" class="btn-cta-contact" aria-label="Solicitar orçamento pelo WhatsApp">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> Solicitar orçamento agora
+        </a>
+        <p style="margin-top:16px;font-size:.8rem;color:var(--muted);background:rgba(13,27,62,.05);border:1px solid rgba(13,27,62,.1);border-radius:8px;padding:10px 14px;line-height:1.6;">
+          <i class="fas fa-info-circle" style="color:var(--cyan);margin-right:6px;" aria-hidden="true"></i>
+          <strong>Atenção:</strong> A criação/adaptação de Arte <strong>não está inclusa</strong> no orçamento. Consulte-nos sobre este serviço.
+        </p>
+        <div class="slinks" aria-label="Redes sociais">
+          <a href="https://www.instagram.com/visual_grafica_nh" target="_blank" rel="noopener noreferrer" class="slink" aria-label="Instagram da Visual Gráfica">
+            <i class="fab fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a href="https://wa.me/5551981873989" class="slink" aria-label="WhatsApp da Visual Gráfica">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="fgrid">
+      <div class="fbrand">
+        <img src="./1780430248582_whatsapp_image_2026_06_02_at_16_19_53.jpeg" alt="Logo Visual Gráfica">
+        <p>Especialistas em produtos gráficos e comunicação visual. Qualidade, comprometimento e atenção personalizada desde 2019.</p>
+        <div class="slinks">
+          <a href="https://www.instagram.com/visual_grafica_nh" target="_blank" rel="noopener noreferrer" class="slink" aria-label="Instagram">
+            <i class="fab fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a href="https://wa.me/5551981873989" class="slink" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+      <div>
+        <p class="ftitle">Navegação</p>
+        <ul class="flinks">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sobre nós</a></li>
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="ftitle">Contato</p>
+        <ul class="fcon">
+          <li><i class="fab fa-whatsapp" aria-hidden="true"></i><a href="https://wa.me/5551981873989">(51) 98187-3989</a></li>
+          <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:graficavisualcomercial@gmail.com">graficavisualcomercial@gmail.com</a></li>
+          <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>Rua Benjamin Constant, 578 — Novo Hamburgo/RS</span></li>
+          <li><i class="fas fa-clock" aria-hidden="true"></i><span>Segunda a sexta-feira</span></li>
+          <li><i class="fas fa-id-card" aria-hidden="true"></i><span>CNPJ: 34.730.078/0001-83</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <p>&copy; 2026 Visual Gráfica. Todos os direitos reservados.</p>
+      <p>CNPJ: 34.730.078/0001-83</p>
+    </div>
+  </div>
+</footer>
+
+<div id="root"></div>
+<!-- Rodapé MonteSite - Atualização Automática -->
+<div id="montesite-footer-badge"></div>
+<script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
+
+<!-- LIGHTBOX -->
+<div id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+  <div id="lb-overlay"></div>
+  <button class="lb-arr" id="lb-prev" aria-label="Produto anterior">&#8249;</button>
+  <button class="lb-arr" id="lb-next" aria-label="Próximo produto">&#8250;</button>
+  <div id="lb-box">
+    <button id="lb-close" aria-label="Fechar">&#215;</button>
+    <div id="lb-visual"></div>
+    <div id="lb-info">
+      <div id="lb-nav-row">
+        <span id="lb-counter"></span>
+        <div id="lb-dots" class="lb-dots"></div>
+      </div>
+      <h3 id="lb-title"></h3>
+      <p id="lb-desc"></p>
+      <a href="https://wa.me/5551981873989" id="lb-cta" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i> Solicitar orçamento
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5551981873989" class="waf" aria-label="Fale conosco pelo WhatsApp" target="_blank" rel="noopener noreferrer">
+  <i class="fab fa-whatsapp" aria-hidden="true"></i>
+</a>
+
+
+<script>
+  /* Colorful particle canvas in hero */
+  (function() {
+    const canvas = document.getElementById('hparticles');
+    const ctx    = canvas.getContext('2d');
+    const colors = ['#00B4D8','#E91E8C','#FF6B2B','#FFD600','#7C3AED','#00E676'];
+    let W, H, pts;
+
+    function resize() {
+      W = canvas.width  = canvas.offsetWidth;
+      H = canvas.height = canvas.offsetHeight;
+    }
+
+    function rand(a, b) { return a + Math.random() * (b - a); }
+
+    function init() {
+      resize();
+      pts = Array.from({ length: 60 }, () => ({
+        x: rand(0, W), y: rand(0, H),
+        vx: rand(-.4, .4), vy: rand(-.4, .4),
+        r: rand(1.2, 3.2),
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: rand(.25, .7),
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      pts.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha;
+        ctx.fill();
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0) p.x = W;
+        if (p.x > W) p.x = 0;
+        if (p.y < 0) p.y = H;
+        if (p.y > H) p.y = 0;
+      });
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(draw);
+    }
+
+    init();
+    draw();
+    window.addEventListener('resize', init);
+  })();
+
+  /* Header scroll */
+  const header = document.getElementById('header');
+
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('sc', window.scrollY > 80);
+  }, { passive: true });
+
+  /* Mobile burger */
+  const burger = document.getElementById('burger');
+  const nav    = document.getElementById('mainnav');
+
+  burger.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    burger.classList.toggle('on', open);
+    burger.setAttribute('aria-expanded', open);
+  });
+
+  nav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      nav.classList.remove('open');
+      burger.classList.remove('on');
+      burger.setAttribute('aria-expanded', false);
+    });
+  });
+
+  /* Scroll reveal */
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('vis');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => obs.observe(el));
+
+  /* Active nav highlight on scroll */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+  const secObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => a.style.color = '');
+        const active = document.querySelector(`nav a[href="#${e.target.id}"]`);
+        if (active && !active.classList.contains('ncta')) {
+          active.style.color = 'var(--cyan)';
+        }
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => secObs.observe(s));
+
+  /* Staggered entrance for contact items */
+  document.querySelectorAll('.citem').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateX(-24px)';
+    el.style.transition = `opacity .5s ${i * .1}s ease, transform .5s ${i * .1}s ease`;
+  });
+
+  const ctObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.citem').forEach(el => {
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+        });
+        ctObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  const ciEl = document.querySelector('.ci');
+  if (ciEl) ctObs.observe(ciEl);
+
+  /* Animated counter for hero stats */
+  function animateCount(el, target) {
+    let start = 0;
+    const dur = 1600;
+    const step = ts => {
+      if (!start) start = ts;
+      const p = Math.min((ts - start) / dur, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = (el.dataset.prefix || '') + Math.round(ease * target) + (el.dataset.suffix || '');
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const cntObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('[data-count]').forEach(el => {
+          const val = parseInt(el.dataset.count);
+          const raw = el.textContent;
+          el.dataset.prefix = raw.startsWith('+') ? '+' : '';
+          el.dataset.suffix = raw.endsWith('+') && !raw.startsWith('+') ? '+' : '';
+          animateCount(el, val);
+        });
+        cntObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  const hstats = document.querySelector('.hstats');
+  if (hstats) cntObs.observe(hstats);
+
+  /* ── LIGHTBOX ── */
+  (function () {
+    const lb      = document.getElementById('lb');
+    const lbOver  = document.getElementById('lb-overlay');
+    const lbBox   = document.getElementById('lb-box');
+    const lbVis   = document.getElementById('lb-visual');
+    const lbTitle = document.getElementById('lb-title');
+    const lbDesc  = document.getElementById('lb-desc');
+    const lbCnt   = document.getElementById('lb-counter');
+    const lbDots  = document.getElementById('lb-dots');
+    const lbPrev  = document.getElementById('lb-prev');
+    const lbNext  = document.getElementById('lb-next');
+
+    const cards = Array.from(document.querySelectorAll('.pcard'));
+    let cur = 0;
+
+    const data = cards.map(card => {
+      const duo    = card.querySelector('.pimg-duo');
+      const single = card.querySelector('.pimg');
+      const icoEl  = card.querySelector('.pico i');
+      return {
+        images: duo    ? Array.from(duo.querySelectorAll('img')).map(i => ({ src: i.src, alt: i.alt }))
+                : single ? [{ src: single.src, alt: single.alt }]
+                : [],
+        icon : icoEl ? icoEl.className : 'fas fa-box',
+        title: card.querySelector('h3').textContent,
+        desc : (card.querySelector('p') || card.querySelector('.pcard-list'))?.textContent?.trim() || '',
+      };
+    });
+
+    if (data.length <= 10) {
+      lbDots.innerHTML = data.map((_, i) =>
+        `<span class="lb-dot${i === 0 ? ' on' : ''}" data-i="${i}" role="button" aria-label="Ir para produto ${i+1}"></span>`
+      ).join('');
+      lbDots.querySelectorAll('.lb-dot').forEach(d =>
+        d.addEventListener('click', () => show(+d.dataset.i, +d.dataset.i > cur ? 'left' : 'right'))
+      );
+    }
+
+    function show(idx, dir) {
+      cur = ((idx % data.length) + data.length) % data.length;
+      const d = data[cur];
+
+      lbVis.className = d.images.length ? ('has-img' + (d.images.length > 1 ? ' duo' : '')) : 'no-img';
+      if (dir) {
+        requestAnimationFrame(() => {
+          lbVis.classList.add('anim-' + dir);
+          lbVis.addEventListener('animationend', () => lbVis.classList.remove('anim-' + dir), { once: true });
+        });
+      }
+
+      lbVis.innerHTML = d.images.length
+        ? d.images.map(img => `<img src="${img.src}" alt="${img.alt}" loading="lazy">`).join('')
+        : `<i class="${d.icon}"></i>`;
+
+      lbTitle.textContent = d.title;
+      lbDesc.textContent  = d.desc;
+      lbCnt.textContent   = `${cur + 1} / ${data.length}`;
+      if (data.length <= 10) lbDots.querySelectorAll('.lb-dot').forEach((dot, i) => dot.classList.toggle('on', i === cur));
+      lbBox.scrollTop = 0;
+    }
+
+    function open(idx) {
+      show(idx);
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function close() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    cards.forEach((c, i) => c.addEventListener('click', () => open(i)));
+    lbOver.addEventListener('click', close);
+    document.getElementById('lb-close').addEventListener('click', close);
+    lbPrev.addEventListener('click', () => show(cur - 1, 'right'));
+    lbNext.addEventListener('click', () => show(cur + 1, 'left'));
+
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape')     close();
+      if (e.key === 'ArrowLeft')  { e.preventDefault(); show(cur - 1, 'right'); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1, 'left');  }
+    });
+
+    let tx = 0;
+    lbBox.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+    lbBox.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - tx;
+      if (Math.abs(dx) > 50) dx < 0 ? show(cur + 1, 'left') : show(cur - 1, 'right');
+    }, { passive: true });
+  })();
+
+  /* ── ACCORDION ── */
+  document.querySelectorAll('.acc-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      document.getElementById(btn.getAttribute('aria-controls')).classList.toggle('open', !expanded);
+    });
+  });
+
+</script>
+</body>
+</html>

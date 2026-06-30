@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demonstração de Vitrine - Visual Gráfica</title>
+  <meta name="description" content="Vitrine de produtos da Visual Gráfica — etiquetas, ribbons, comunicação visual e produtos personalizados.">
+  <meta property="og:title" content="Demonstração de Vitrine - Visual Gráfica">
+  <meta property="og:description" content="Vitrine de produtos da Visual Gráfica — etiquetas, ribbons, comunicação visual e produtos personalizados.">
+  <meta property="og:image" content="./1780430248582_whatsapp_image_2026_06_02_at_16_19_53.jpeg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" type="image/jpeg" href="./1780430248582_whatsapp_image_2026_06_02_at_16_19_53.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #0D1B3E;
+      --cyan: #00B4D8;
+      --magenta: #E91E8C;
+      --orange: #FF6B2B;
+      --yellow: #FFD600;
+      --green: #00E676;
+      --purple: #7C3AED;
+      --white: #FFFFFF;
+      --light: #F4F7FB;
+      --dark: #060D1F;
+      --muted: #5A6A85;
+      --fh: 'Montserrat', sans-serif;
+      --fb: 'Open Sans', sans-serif;
+      --hh: 80px;
+      --tr: 0.3s ease;
+      --r: 12px;
+      --grad: linear-gradient(135deg, var(--cyan), var(--magenta), var(--orange));
+    }
+
+    html, body {
+      overflow: hidden;
+      height: 100vh;
+      font-family: var(--fb);
+      color: var(--primary);
+      background: var(--white);
+    }
+
+    @keyframes gradShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ── HEADER ── */
+    #header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: var(--hh);
+      background: rgba(13,27,62,.97);
+      box-shadow: 0 2px 24px rgba(0,0,0,.4);
+      backdrop-filter: blur(10px);
+    }
+
+    .hi { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    .logo { display: flex; align-items: center; text-decoration: none; }
+    .logo img { height: 52px; width: auto; border-radius: 8px; object-fit: contain; transition: transform var(--tr); }
+    .logo:hover img { transform: scale(1.04); }
+
+    nav { display: flex; align-items: center; gap: 6px; }
+    nav a {
+      font-family: var(--fh); font-size: .75rem; font-weight: 600;
+      color: rgba(255,255,255,.85); text-decoration: none;
+      letter-spacing: .05em; text-transform: uppercase; position: relative;
+      padding: 8px 12px; border-radius: 8px;
+      transition: color var(--tr), background var(--tr);
+    }
+    nav a:hover { color: var(--white); background: rgba(255,255,255,.08); }
+
+    .nav-inicio {
+      border: 1.5px solid rgba(255,255,255,.28) !important;
+      color: rgba(255,255,255,.9) !important;
+      transition: border-color var(--tr), background var(--tr), color var(--tr) !important;
+    }
+    .nav-inicio:hover { border-color: var(--cyan) !important; background: rgba(0,180,216,.12) !important; color: var(--cyan) !important; }
+
+    .ncta {
+      background: var(--orange) !important; color: var(--white) !important;
+      padding: 9px 20px; border-radius: 999px; font-weight: 700 !important;
+      box-shadow: 0 3px 14px rgba(255,107,43,.35);
+      transition: background var(--tr), transform var(--tr), box-shadow var(--tr) !important;
+    }
+    .ncta:hover { background: #d9541e !important; transform: translateY(-1px); box-shadow: 0 5px 20px rgba(255,107,43,.5) !important; }
+
+    .burger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 8px; border: none; background: none;
+    }
+    .burger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 1px; transition: all var(--tr); }
+    .burger.on span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .burger.on span:nth-child(2) { opacity: 0; }
+    .burger.on span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+    @media(max-width:960px) {
+      .burger { display: flex; }
+      nav {
+        position: fixed; top: var(--hh); left: 0; right: 0;
+        background: rgba(13,27,62,.98); backdrop-filter: blur(12px);
+        flex-direction: column; gap: 0; align-items: stretch;
+        max-height: 0; overflow: hidden; transition: max-height .45s ease;
+      }
+      nav.open { max-height: 520px; }
+      nav a { padding: 16px 24px; border-radius: 0; border-bottom: 1px solid rgba(255,255,255,.06) !important; }
+      .nav-inicio { margin: 0; border: none !important; border-bottom: 1px solid rgba(255,255,255,.06) !important; }
+      .ncta { margin: 16px 24px; width: calc(100% - 48px); text-align: center; border-radius: 999px; }
+    }
+
+    /* ── IFRAME ── */
+    #vitrine-frame {
+      position: fixed;
+      top: 80px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: calc(100vh - 80px);
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header" role="banner">
+  <div class="container hi">
+    <a href="index.html" class="logo" aria-label="Visual Gráfica — página inicial">
+      <img src="./1780430248582_whatsapp_image_2026_06_02_at_16_19_53.jpeg" alt="Logo Visual Gráfica">
+    </a>
+    <nav id="mainnav" role="navigation" aria-label="Menu principal">
+      <a href="index.html" class="nav-inicio">Início</a>
+      <a href="index.html#sobre">Sobre</a>
+      <a href="index.html#servicos">Serviços</a>
+      <a href="index.html#produtos">Produtos</a>
+      <a href="vitrine.html" style="color:var(--cyan)!important;background:rgba(0,180,216,.1)!important;" aria-current="page">Vitrine</a>
+      <a href="index.html#contato">Contato</a>
+      <a href="https://wa.me/5551981873989" class="ncta" aria-label="Fale conosco pelo WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i> Orçamento
+      </a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainnav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- IFRAME VITRINE -->
+<iframe
+  id="vitrine-frame"
+  src="https://almirovisualgrafica.egestor.com.br/vitrine/"
+  title="Vitrine de produtos Visual Gráfica"
+  allowfullscreen
+  loading="lazy"
+></iframe>
+
+<script>
+  const burger = document.getElementById('burger');
+  const nav    = document.getElementById('mainnav');
+
+  burger.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    burger.classList.toggle('on', open);
+    burger.setAttribute('aria-expanded', open);
+  });
+
+  nav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      nav.classList.remove('open');
+      burger.classList.remove('on');
+      burger.setAttribute('aria-expanded', false);
+    });
+  });
+</script>
+</body>
+</html>
