@@ -895,8 +895,9 @@
       background: #05101c;
       box-shadow: 0 40px 100px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.06);
       transform: scale(.88) translateY(28px);
-      transition: transform .42s cubic-bezier(.34,1.56,.64,1);
+      transition: transform .42s cubic-bezier(.34,1.56,.64,1), max-width .3s ease;
     }
+    #lb-box.duo { max-width: 780px; }
     #lb.open #lb-box { transform: scale(1) translateY(0); }
 
     /* Close */
@@ -991,6 +992,8 @@
     #lb-prev:hover { transform: translateY(-50%) translateX(-3px); }
     #lb-next { right: max(14px, calc(50% - 285px)); transform: translateY(-50%); }
     #lb-next:hover { transform: translateY(-50%) translateX(3px); }
+    #lb.lb-duo #lb-prev { left: max(14px, calc(50% - 415px)); }
+    #lb.lb-duo #lb-next { right: max(14px, calc(50% - 415px)); }
 
     @keyframes lbSlideLeft  { from { opacity:0; transform:translateX(36px); }  to { opacity:1; transform:none; } }
     @keyframes lbSlideRight { from { opacity:0; transform:translateX(-36px); } to { opacity:1; transform:none; } }
@@ -1410,10 +1413,7 @@
         <p>Cartões, folders, catálogos, blocos e muito mais — impressos de alta qualidade para fortalecer sua marca.</p>
       </div>
       <div class="pcard reveal-scale" style="transition-delay:.06s">
-        <div class="pimg-duo">
-          <img src="images/etiquetas-nova.jpeg" alt="Etiquetas Poly Flexo" loading="lazy">
-          <img src="images/ribbons-nova.jpeg" alt="Ribbons para impressão térmica" loading="lazy">
-        </div>
+        <img src="images/etiquetas-promo.jpeg" alt="Etiquetas Poly Flexo" class="pimg" loading="lazy" data-fit="contain" style="object-fit:contain;background:#eef2f7;">
         <h3>Etiquetas & Ribbons</h3>
         <p>Etiquetas Poly Flexo e ribbons (cera, resina, misto) para impressão térmica — soluções completas para identificação e rastreabilidade.</p>
       </div>
@@ -1489,10 +1489,7 @@
                 <p>Comandas personalizadas para restaurantes, bares e estabelecimentos comerciais com identidade visual.</p>
               </div>
               <div class="pcard">
-                <div class="pimg-duo">
-                  <img src="images/blocos.jpg" alt="Blocos de anotações personalizados" loading="lazy">
-                  <img src="images/blocos-2.jpeg" alt="Blocos e comandas personalizadas" loading="lazy">
-                </div>
+                <img src="images/blocos-2.jpeg" alt="Blocos e comandas personalizadas" class="pimg" loading="lazy">
                 <h3>Blocos</h3>
                 <p>Blocos de anotações personalizados com logo e dados da sua empresa, ideais para uso corporativo.</p>
               </div>
@@ -1500,14 +1497,6 @@
                 <img src="images/certificados.jpg" alt="Certificados personalizados" class="pimg" loading="lazy">
                 <h3>Certificados</h3>
                 <p>Certificados personalizados em papel especial ou couchê para cursos, treinamentos e premiações.</p>
-              </div>
-              <div class="pcard">
-                <div class="pimg-duo">
-                  <img src="images/displays.png" alt="Display de mesa personalizado" loading="lazy" style="object-fit:contain;background:#f4f7fb;">
-                  <img src="images/display-2.jpeg" alt="Display porta-folder Visual Gráfica" loading="lazy">
-                </div>
-                <h3>Display</h3>
-                <p>Displays de mesa e balcão personalizados em acrílico ou papel para comunicação visual no PDV.</p>
               </div>
               <div class="pcard">
                 <img src="images/envelope.jpeg" alt="Envelopes personalizados" class="pimg" loading="lazy">
@@ -1529,8 +1518,61 @@
         </div>
       </div>
 
-      <!-- 2. PRODUTOS PERSONALIZADOS -->
+      <!-- 2. ETIQUETAS & RIBBONS -->
       <div class="acc-item reveal" style="transition-delay:.1s">
+        <button class="acc-btn" aria-expanded="false" aria-controls="acc-body-er">
+          <div class="acc-btn-inner">
+            <div class="acc-ico"><i class="fas fa-tag" aria-hidden="true"></i></div>
+            <div>
+              <span class="acc-tag">Poly Flexo</span>
+              <span class="acc-name">Etiquetas &amp; Ribbons</span>
+            </div>
+          </div>
+          <i class="fas fa-chevron-down acc-arrow" aria-hidden="true"></i>
+        </button>
+        <div class="acc-body" id="acc-body-er" role="region">
+          <div class="acc-body-inner">
+            <div class="pgrid">
+              <div class="pcard">
+                <div class="pimg-duo">
+                  <img src="images/etiquetas-nova.jpeg" alt="Etiquetas Poly Flexo" loading="lazy">
+                  <img src="images/etiquetas-2.jpeg" alt="Rolos de etiquetas Poly Flexo" loading="lazy">
+                </div>
+                <h3>Etiquetas Poly Flexo</h3>
+                <p>Etiquetas em poliéster e flexo personalizadas em diversos formatos, materiais e acabamentos para produtos e embalagens.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/tag-etiqueta.jpeg" alt="Tag Thermo Flexo" class="pimg" loading="lazy">
+                <h3>Tag Thermo Flexo</h3>
+                <p>Tags térmicas Poly Flexo — identificação profissional de alta qualidade para roupas, acessórios e produtos em geral.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/ribbons-nova.jpeg" alt="Ribbons para impressão térmica" class="pimg" loading="lazy">
+                <h3>Ribbons</h3>
+                <p>Ribbons para impressão térmica em cera, resina e misto — linha completa para todas as necessidades de etiquetagem.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/ribbon-cera.jpeg" alt="Ribbon Cera para impressão térmica" class="pimg" loading="lazy">
+                <h3>Ribbon Cera</h3>
+                <p>Ribbon cera de alta performance para impressão em etiquetas de papel — ótimo custo-benefício para aplicações gerais.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/ribbon-resina.jpeg" alt="Ribbon Resina para impressão térmica" class="pimg" loading="lazy">
+                <h3>Ribbon Resina</h3>
+                <p>Ribbon resina para etiquetas sintéticas — alta resistência a abrasão, produtos químicos e temperatura.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/ribbon-misto.jpeg" alt="Ribbon Misto para impressão térmica" class="pimg" loading="lazy">
+                <h3>Ribbon Misto</h3>
+                <p>Ribbon misto (cera-resina) — equilíbrio entre durabilidade e custo, ideal para etiquetas semi-gloss e aplicações variadas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. PRODUTOS PERSONALIZADOS -->
+      <div class="acc-item reveal" style="transition-delay:.2s">
         <button class="acc-btn" aria-expanded="false" aria-controls="acc-body-pp">
           <div class="acc-btn-inner">
             <div class="acc-ico"><i class="fas fa-star" aria-hidden="true"></i></div>
@@ -1609,11 +1651,6 @@
                 <p>Stoppers personalizados para PDV — chamativos, práticos e eficazes na comunicação em pontos de venda.</p>
               </div>
               <div class="pcard">
-                <img src="images/caixas-pequenos-formatos.jpeg" alt="Caixas em pequenos formatos personalizadas" class="pimg" loading="lazy">
-                <h3>Caixas em Pequenos Formatos</h3>
-                <p>Caixas personalizadas em pequenos formatos, soluções sob medida para embalagens e presentes especiais.</p>
-              </div>
-              <div class="pcard">
                 <img src="images/wobblers-nova.jpeg" alt="Wobblers personalizados para PDV" class="pimg" loading="lazy">
                 <h3>Wobblers</h3>
                 <p>Wobblers personalizados que se movimentam e chamam a atenção do consumidor no ponto de venda.</p>
@@ -1633,6 +1670,11 @@
                 <p>Expositores personalizados para PDV — ideais para organizar e destacar produtos no ponto de venda.</p>
               </div>
               <div class="pcard">
+                <img src="images/display-2.jpeg" alt="Display porta-folder Visual Gráfica" class="pimg" loading="lazy">
+                <h3>Display</h3>
+                <p>Displays de mesa e balcão personalizados em acrílico ou papel para comunicação visual no PDV.</p>
+              </div>
+              <div class="pcard">
                 <img src="images/caixas.jpeg" alt="Caixas personalizadas" class="pimg" loading="lazy">
                 <h3>Caixas Personalizadas</h3>
                 <p>Caixas personalizadas com impressão da sua marca, ideais para presentes, e-commerce e embalagens especiais.</p>
@@ -1642,104 +1684,8 @@
         </div>
       </div>
 
-      <!-- 3. ETIQUETAS & RIBBONS -->
-      <div class="acc-item reveal" style="transition-delay:.2s">
-        <button class="acc-btn" aria-expanded="false" aria-controls="acc-body-er">
-          <div class="acc-btn-inner">
-            <div class="acc-ico"><i class="fas fa-tag" aria-hidden="true"></i></div>
-            <div>
-              <span class="acc-tag">Poly Flexo</span>
-              <span class="acc-name">Etiquetas &amp; Ribbons</span>
-            </div>
-          </div>
-          <i class="fas fa-chevron-down acc-arrow" aria-hidden="true"></i>
-        </button>
-        <div class="acc-body" id="acc-body-er" role="region">
-          <div class="acc-body-inner">
-            <div class="pgrid">
-              <div class="pcard">
-                <div class="pimg-duo">
-                  <img src="images/etiquetas-nova.jpeg" alt="Etiquetas Poly Flexo" loading="lazy">
-                  <img src="images/etiquetas-2.jpeg" alt="Rolos de etiquetas Poly Flexo" loading="lazy">
-                </div>
-                <h3>Etiquetas Poly Flexo</h3>
-                <p>Etiquetas em poliéster e flexo personalizadas em diversos formatos, materiais e acabamentos para produtos e embalagens.</p>
-              </div>
-              <div class="pcard">
-                <img src="images/tag-etiqueta.jpeg" alt="Tag Thermo Flexo" class="pimg" loading="lazy">
-                <h3>Tag Thermo Flexo</h3>
-                <p>Tags térmicas Poly Flexo — identificação profissional de alta qualidade para roupas, acessórios e produtos em geral.</p>
-              </div>
-              <div class="pcard">
-                <img src="images/ribbon-cera.jpeg" alt="Ribbon Cera para impressão térmica" class="pimg" loading="lazy">
-                <h3>Ribbon Cera</h3>
-                <p>Ribbon cera de alta performance para impressão em etiquetas de papel — ótimo custo-benefício para aplicações gerais.</p>
-              </div>
-              <div class="pcard">
-                <img src="images/ribbon-resina.jpeg" alt="Ribbon Resina para impressão térmica" class="pimg" loading="lazy">
-                <h3>Ribbon Resina</h3>
-                <p>Ribbon resina para etiquetas sintéticas — alta resistência a abrasão, produtos químicos e temperatura.</p>
-              </div>
-              <div class="pcard">
-                <img src="images/ribbon-misto.jpeg" alt="Ribbon Misto para impressão térmica" class="pimg" loading="lazy">
-                <h3>Ribbon Misto</h3>
-                <p>Ribbon misto (cera-resina) — equilíbrio entre durabilidade e custo, ideal para etiquetas semi-gloss e aplicações variadas.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. BRINDES -->
+      <!-- 4. COMUNICAÇÃO VISUAL -->
       <div class="acc-item reveal" style="transition-delay:.3s">
-        <button class="acc-btn" aria-expanded="false" aria-controls="acc-body-br">
-          <div class="acc-btn-inner">
-            <div class="acc-ico"><i class="fas fa-gift" aria-hidden="true"></i></div>
-            <div>
-              <span class="acc-tag">Brindes Corporativos</span>
-              <span class="acc-name">Brindes</span>
-            </div>
-          </div>
-          <i class="fas fa-chevron-down acc-arrow" aria-hidden="true"></i>
-        </button>
-        <div class="acc-body" id="acc-body-br" role="region">
-          <div class="acc-body-inner">
-            <div class="pgrid" style="max-width:900px;margin:0 auto;">
-              <div class="pcard">
-                <img src="images/canetasvg.jpeg" alt="Canetas personalizadas" class="pimg" loading="lazy">
-                <h3>Canetas Personalizadas</h3>
-                <p>Canetas com logo e dados da sua empresa — brindes práticos e presentes no dia a dia dos clientes.</p>
-              </div>
-              <div class="pcard">
-                <img src="images/canecas-2.jpeg" alt="Caneca personalizada com logo" class="pimg" loading="lazy">
-                <h3>Canecas Personalizadas</h3>
-                <p>Canecas com impressão personalizada, ideais para brindes corporativos e presentes especiais.</p>
-              </div>
-              <div class="pcard">
-                <img src="images/agenda-nova.jpeg" alt="Agendas personalizadas" class="pimg" loading="lazy">
-                <h3>Agendas Personalizadas</h3>
-                <p>Agendas personalizadas com design profissional e logo da sua empresa — úteis e marcantes.</p>
-              </div>
-              <div class="pcard">
-                <div class="pimg-duo">
-                  <img src="images/calendario1.jpeg" alt="Calendário de mesa personalizado" loading="lazy">
-                  <img src="images/calendario2.jpeg" alt="Calendário de mesa personalizado" loading="lazy">
-                </div>
-                <h3>Calendário de Mesa</h3>
-                <p>Calendários de mesa personalizados com sua marca presente todos os dias do ano na mesa do cliente.</p>
-              </div>
-              <div class="pcard">
-                <img src="images/mousepad-nova.jpeg" alt="Mouse pad personalizado" class="pimg" loading="lazy">
-                <h3>Mouse Pad</h3>
-                <p>Mouse pads personalizados com logo e arte da sua empresa — visibilidade constante na área de trabalho.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5. COMUNICAÇÃO VISUAL -->
-      <div class="acc-item reveal" style="transition-delay:.4s">
         <button class="acc-btn" aria-expanded="false" aria-controls="acc-body-cv">
           <div class="acc-btn-inner">
             <div class="acc-ico"><i class="fas fa-bullhorn" aria-hidden="true"></i></div>
@@ -1827,6 +1773,54 @@
                 <a href="https://wa.me/5551981873989" class="btn-p" style="font-size:1rem;padding:15px 40px" aria-label="Solicitar orçamento pelo WhatsApp">
                   <i class="fab fa-whatsapp" aria-hidden="true"></i> Solicitar orçamento
                 </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. BRINDES -->
+      <div class="acc-item reveal" style="transition-delay:.4s">
+        <button class="acc-btn" aria-expanded="false" aria-controls="acc-body-br">
+          <div class="acc-btn-inner">
+            <div class="acc-ico"><i class="fas fa-gift" aria-hidden="true"></i></div>
+            <div>
+              <span class="acc-tag">Brindes Corporativos</span>
+              <span class="acc-name">Brindes</span>
+            </div>
+          </div>
+          <i class="fas fa-chevron-down acc-arrow" aria-hidden="true"></i>
+        </button>
+        <div class="acc-body" id="acc-body-br" role="region">
+          <div class="acc-body-inner">
+            <div class="pgrid" style="max-width:900px;margin:0 auto;">
+              <div class="pcard">
+                <img src="images/canetasvg.jpeg" alt="Canetas personalizadas" class="pimg" loading="lazy">
+                <h3>Canetas Personalizadas</h3>
+                <p>Canetas com logo e dados da sua empresa — brindes práticos e presentes no dia a dia dos clientes.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/canecas-2.jpeg" alt="Caneca personalizada com logo" class="pimg" loading="lazy">
+                <h3>Canecas Personalizadas</h3>
+                <p>Canecas com impressão personalizada, ideais para brindes corporativos e presentes especiais.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/agenda-nova.jpeg" alt="Agendas personalizadas" class="pimg" loading="lazy">
+                <h3>Agendas Personalizadas</h3>
+                <p>Agendas personalizadas com design profissional e logo da sua empresa — úteis e marcantes.</p>
+              </div>
+              <div class="pcard">
+                <div class="pimg-duo">
+                  <img src="images/calendario1.jpeg" alt="Calendário de mesa personalizado" loading="lazy">
+                  <img src="images/calendario2.jpeg" alt="Calendário de mesa personalizado" loading="lazy">
+                </div>
+                <h3>Calendário de Mesa</h3>
+                <p>Calendários de mesa personalizados com sua marca presente todos os dias do ano na mesa do cliente.</p>
+              </div>
+              <div class="pcard">
+                <img src="images/mousepad-nova.jpeg" alt="Mouse pad personalizado" class="pimg" loading="lazy">
+                <h3>Mouse Pad</h3>
+                <p>Mouse pads personalizados com logo e arte da sua empresa — visibilidade constante na área de trabalho.</p>
               </div>
             </div>
           </div>
@@ -2212,8 +2206,8 @@
       const single = card.querySelector('.pimg');
       const icoEl  = card.querySelector('.pico i');
       return {
-        images: duo    ? Array.from(duo.querySelectorAll('img')).map(i => ({ src: i.src, alt: i.alt }))
-                : single ? [{ src: single.src, alt: single.alt }]
+        images: duo    ? Array.from(duo.querySelectorAll('img')).map(i => ({ src: i.src, alt: i.alt, fit: i.dataset.fit || '' }))
+                : single ? [{ src: single.src, alt: single.alt, fit: single.dataset.fit || '' }]
                 : [],
         icon : icoEl ? icoEl.className : 'fas fa-box',
         title: card.querySelector('h3').textContent,
@@ -2235,6 +2229,8 @@
       const d = data[cur];
 
       lbVis.className = d.images.length ? ('has-img' + (d.images.length > 1 ? ' duo' : '')) : 'no-img';
+      lbBox.classList.toggle('duo', d.images.length > 1);
+      lb.classList.toggle('lb-duo', d.images.length > 1);
       if (dir) {
         requestAnimationFrame(() => {
           lbVis.classList.add('anim-' + dir);
@@ -2243,7 +2239,7 @@
       }
 
       lbVis.innerHTML = d.images.length
-        ? d.images.map(img => `<img src="${img.src}" alt="${img.alt}" loading="lazy">`).join('')
+        ? d.images.map(img => `<img src="${img.src}" alt="${img.alt}" loading="lazy"${img.fit ? ` style="object-fit:${img.fit};background:#eef2f7;"` : ''}>`).join('')
         : `<i class="${d.icon}"></i>`;
 
       lbTitle.textContent = d.title;
